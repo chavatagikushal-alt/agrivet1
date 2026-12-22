@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agrivet Mart – Farm Needs Delivered Fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Kannada:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1b7a3d;--g2:#0e5a2a;--y:#f8cb46;--bg:#f4f7f2;--ink:#1d2a20;--mut:#6b7a70;--card:#fff;--red:#d93a3a;--line:#e3e9e0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Tamil','Noto Sans Devanagari',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 8px #0001}
+.top{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1280px;margin:auto;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;color:var(--g)}.logo span{background:var(--y);color:#222;padding:0 6px;border-radius:6px;margin-left:2px}
+.loc{font-size:12px;color:var(--mut);line-height:1.2;cursor:pointer}.loc b{display:block;color:var(--ink);font-size:14px}
+.search{flex:1;min-width:200px;display:flex;background:#f1f4ef;border-radius:10px;padding:0 12px;align-items:center;border:1px solid var(--line)}
+.search input{flex:1;border:0;background:none;padding:12px 8px;font-size:15px;outline:none}
+.langsel{display:flex;align-items:center;gap:6px;background:#f1f4ef;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.langsel select{width:auto;border:0;background:none;padding:10px 4px;font-weight:700;font-size:14px;color:var(--g2);outline:none;cursor:pointer}
+.cartbtn{background:var(--g);color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px}
+.nav{max-width:1280px;margin:auto;display:flex;gap:6px;padding:0 20px 8px;overflow-x:auto}
+.nav a{white-space:nowrap;padding:6px 12px;border-radius:20px;font-size:14px;font-weight:600;color:var(--g2)}
+.nav a:hover{background:#e3f1e6}
+main{max-width:1280px;margin:auto;padding:16px 20px 60px}
+.hero{background:linear-gradient(120deg,#0e5a2a,#2ea04f 60%,#8fd36a);border-radius:20px;color:#fff;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.2;max-width:560px}
+.hero p{margin:12px 0 18px;max-width:520px;opacity:.95}
+.hero .big{font-size:110px;filter:drop-shadow(0 6px 10px #0004)}
+.pill{display:inline-block;background:var(--y);color:#222;font-weight:700;padding:5px 12px;border-radius:20px;font-size:13px;margin:0 6px 6px 0}
+.btn{background:var(--y);color:#222;padding:12px 22px;border-radius:10px;font-weight:800;font-size:15px}
+.btn.g{background:var(--g);color:#fff}
+.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+h2.sec{font-size:22px;margin:30px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.cat{background:var(--card);border-radius:14px;padding:14px 8px;text-align:center;border:1px solid var(--line);transition:.15s;cursor:pointer}
+.cat:hover,.cat.on{transform:translateY(-3px);box-shadow:0 6px 14px #0001;border-color:var(--g)}
+.cat.on{background:#e8f5ea}
+.cat .ic{font-size:38px}.cat div{font-size:13px;font-weight:600;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;position:relative}
+.pimg{height:130px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:62px;overflow:hidden;margin-bottom:8px}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;z-index:2}
+.eta{font-size:11px;background:#eee;display:inline-block;padding:2px 6px;border-radius:5px;color:#444;width:max-content}
+.pn{font-weight:700;font-size:14px;margin:6px 0 2px;min-height:36px}
+.pu{color:var(--mut);font-size:12px}
+.pf{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.pr b{font-size:15px}.pr s{color:var(--mut);font-size:12px;margin-left:4px}
+.add{border:1.5px solid var(--g);color:var(--g);background:#f3fbf4;font-weight:800;padding:6px 18px;border-radius:8px}
+.step{display:flex;align-items:center;background:var(--g);color:#fff;border-radius:8px;font-weight:800}
+.step button{background:none;color:#fff;font-size:18px;padding:4px 10px}
+.step span{min-width:18px;text-align:center}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
+.sv:hover{box-shadow:0 8px 18px #0001;transform:translateY(-3px)}
+.sv .ic{font-size:36px}.sv h3{margin:8px 0 4px;font-size:16px}.sv p{font-size:13px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:#0007;z-index:100;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:18px;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:22px;position:relative}
+.mbox h3{font-size:20px;margin-bottom:12px}
+.x{position:absolute;right:14px;top:10px;background:#eee;border-radius:50%;width:32px;height:32px;font-size:18px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfd8cc;border-radius:8px;font:inherit}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.res{background:#f1f8f2;border-left:4px solid var(--g);padding:12px;border-radius:8px;margin-top:12px;font-size:14px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f1f4ef}
+.up{color:#1b7a3d}.dn{color:var(--red)}
+.drawer{position:fixed;top:0;right:-440px;width:min(420px,100%);height:100%;background:#fff;z-index:120;transition:.25s;display:flex;flex-direction:column;box-shadow:-4px 0 20px #0003}
+.drawer.on{right:0}
+.dh{padding:16px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:12px}
+.df{padding:14px;border-top:1px solid var(--line)}
+.ci{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci .t{font-size:30px;width:46px;text-align:center}.ci .n{flex:1;font-size:14px;font-weight:600}
+.sumr{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
+.opt{display:flex;gap:8px;margin:8px 0}
+.opt label{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;margin:0}
+.opt input{display:none}.opt input:checked+span{color:var(--g);font-weight:800}
+.opt label:has(input:checked){border-color:var(--g);background:#e8f5ea}
+.track{display:flex;justify-content:space-between;margin:16px 0;position:relative}
+.track:before{content:"";position:absolute;top:14px;left:5%;right:5%;height:3px;background:#ddd}
+.ts{text-align:center;font-size:12px;position:relative;flex:1}
+.ts i{display:block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#ddd;margin:0 auto 4px;font-style:normal;position:relative}
+.ts.d i{background:var(--g);color:#fff}
+.ov{position:fixed;inset:0;background:#0006;z-index:110;display:none}.ov.on{display:block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:30px;z-index:200;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.feat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+footer{background:#10331c;color:#cfe3d4;padding:30px 20px;text-align:center;font-size:14px;line-height:1.6}
+footer b{color:#fff}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.fab{position:fixed;bottom:20px;right:20px;background:var(--red);color:#fff;border-radius:30px;padding:12px 18px;font-weight:800;z-index:60;box-shadow:0 6px 16px #0004}
+@media(max-width:600px){.hero .big{font-size:70px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <a href="#" class="logo">Agrivet<span>Mart</span></a>
+    <div class="loc" onclick="setLoc()"><span data-i18n="deliveryIn"></span> <b data-i18n="tenThirty"></b><span id="locTxt"></span></div>
+    <div class="search"><span>🔍</span><input id="q" data-i18n-ph="searchPh" oninput="renderProducts()"></div>
+    <div class="langsel" title="Language">🌐
+      <select id="lang" aria-label="Language" onchange="setLang(this.value)">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </div>
+    <button class="cartbtn" onclick="openCart()">🛒 <span id="cartCount">0</span> <span data-i18n="items"></span> · ₹<span id="cartTotal">0</span></button>
+  </div>
+  <div class="nav">
+    <a href="#shop" data-i18n="navShop"></a><a href="#services" data-i18n="navServices"></a><a href="#tools" data-i18n="navTools"></a>
+    <a href="javascript:openSvc('disease')" data-i18n="navDisease"></a><a href="javascript:openSvc('weather')" data-i18n="navWeather"></a>
+    <a href="javascript:openSvc('prices')" data-i18n="navPrices"></a><a href="javascript:openSvc('rental')" data-i18n="navRental"></a>
+    <a href="javascript:openSvc('learn')" data-i18n="navLearn"></a><a href="javascript:openSvc('track')" data-i18n="navTrack"></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="pill" data-i18n="pillHome"></span><span class="pill" data-i18n="pillTake"></span><span class="pill" data-i18n="pillCall"></span>
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroText"></p>
+      <a class="btn" href="#shop" data-i18n="shopNow"></a>
+      <button class="btn o" style="margin-left:8px" onclick="openSvc('call')" data-i18n="bookCall"></button>
+    </div>
+    <div class="big">🌾🚜</div>
+  </section>
+
+  <div class="feat">
+    <div>⚡ <b data-i18n="f1t"></b><br><span data-i18n="f1d"></span></div>
+    <div>🏪 <b data-i18n="f2t"></b><br><span data-i18n="f2d"></span></div>
+    <div>🩺 <b data-i18n="f3t"></b><br><span data-i18n="f3d"></span></div>
+    <div>🎧 <b data-i18n="f4t"></b><br><span data-i18n="f4d"></span></div>
+  </div>
+
+  <h2 class="sec" id="services" data-i18n="secServices"></h2>
+  <div class="svc" id="svcGrid"></div>
+
+  <h2 class="sec" id="shop"><span data-i18n="secShop"></span> <button class="btn o" style="padding:6px 14px;font-size:13px" onclick="setCat('all')" data-i18n="showAll"></button></h2>
+  <div class="cats" id="cats"></div>
+
+  <h2 class="sec"><span id="listTitle"></span><select id="sort" style="width:auto" onchange="renderProducts()"><option value="" data-i18n="sortRel"></option><option value="pa" data-i18n="sortPA"></option><option value="pd" data-i18n="sortPD"></option></select></h2>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <b>Agrivet Mart</b> — <span id="footCats"></span><br><br>
+  📞 <span data-i18n="footerAssist"></span> <a href="tel:+910000000000"><b>+91 00000 00000</b></a> <span data-i18n="footerEdit"></span> · <span data-i18n="footerOpen"></span><br>
+  <span style="opacity:.7" data-i18n="footerDemo"></span>
+</footer>
+
+<button class="fab" onclick="openSvc('vet')" data-i18n="fab"></button>
+
+<div class="ov" id="ov" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><span data-i18n="myCart"></span> <button class="x" style="position:static" onclick="closeCart()">×</button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox"><button class="x" onclick="closeModal()">×</button><div id="mcontent"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   LANGUAGES  (English is the default)
+   Translation tables use arrays in this order:  [en, hi, kn, ta, te]
+   To add a new language: add its code to LANGS, add an <option> in the
+   header <select id="lang">, and add one more entry to every array below.
+   Any missing translation automatically falls back to English.
+   ========================================================================== */
+const LANGS=['en','hi','kn','ta','te'];
+let lang=localStorage.getItem('av_lang');
+if(!LANGS.includes(lang))lang='en';
+
+const T={
+/* ---------- page / header ---------- */
+title:['Agrivet Mart – Farm Needs Delivered Fast','एग्रीवेट मार्ट – खेती की ज़रूरतें, तेज़ डिलीवरी','ಆಗ್ರಿವೆಟ್ ಮಾರ್ಟ್ – ಕೃಷಿ ಅಗತ್ಯಗಳು ವೇಗವಾಗಿ ತಲುಪುತ್ತವೆ','அக்ரிவெட் மார்ட் – விவசாயத் தேவைகள் விரைவாக டெலிவரி','అగ్రివెట్ మార్ట్ – వ్యవసాయ అవసరాలు వేగంగా డెలివరీ'],
+deliveryIn:['Delivery in','डिलीवरी','ಡೆಲಿವರಿ','டெலிவரி','డెలివరీ'],
+tenThirty:['10–30 minutes ▾','10–30 मिनट में ▾','10–30 ನಿಮಿಷಗಳಲ್ಲಿ ▾','10–30 நிமிடங்களில் ▾','10–30 నిమిషాల్లో ▾'],
+tapLoc:['Tap to set village / town','गाँव / शहर चुनने के लिए टैप करें','ಹಳ್ಳಿ / ಊರು ಹೊಂದಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ','கிராமம் / ஊரை அமைக்கத் தட்டவும்','గ్రామం / పట్టణం సెట్ చేయడానికి నొక్కండి'],
+promptLoc:['Enter your village / town:','अपना गाँव / शहर लिखें:','ನಿಮ್ಮ ಹಳ್ಳಿ / ಊರು ನಮೂದಿಸಿ:','உங்கள் கிராமம் / ஊரை உள்ளிடவும்:','మీ గ్రామం / పట్టణం నమోదు చేయండి:'],
+searchPh:['Search "urea", "milking machine", "drip kit"…','खोजें: "यूरिया", "दूध दुहने की मशीन", "ड्रिप किट"…','ಹುಡುಕಿ: "ಯೂರಿಯಾ", "ಹಾಲು ಕರೆಯುವ ಯಂತ್ರ", "ಹನಿ ನೀರಾವರಿ ಕಿಟ್"…','தேடுங்கள்: "யூரியா", "பால் கறவை இயந்திரம்", "சொட்டு நீர் கிட்"…','వెతకండి: "యూరియా", "పాలు తీసే యంత్రం", "డ్రిప్ కిట్"…'],
+items:['items','आइटम','ಐಟಂಗಳು','பொருட்கள்','వస్తువులు'],
+navShop:['Shop','खरीदारी','ಶಾಪ್','கடை','షాప్'],
+navServices:['Services','सेवाएँ','ಸೇವೆಗಳು','சேவைகள்','సేవలు'],
+navTools:['Farm Tools','कृषि औज़ार','ಕೃಷಿ ಉಪಕರಣಗಳು','விவசாயக் கருவிகள்','వ్యవసాయ పనిముట్లు'],
+navDisease:['Plant Doctor','पौधा डॉक्टर','ಸಸ್ಯ ವೈದ್ಯ','செடி மருத்துவர்','మొక్కల డాక్టర్'],
+navWeather:['Weather','मौसम','ಹವಾಮಾನ','வானிலை','వాతావరణం'],
+navPrices:['Mandi Prices','मंडी भाव','ಮಂಡಿ ಬೆಲೆ','மண்டி விலை','మండీ ధరలు'],
+navRental:['Machinery Rental','मशीनरी किराया','ಯಂತ್ರ ಬಾಡಿಗೆ','இயந்திர வாடகை','యంత్రాల అద్దె'],
+navLearn:['Learning Centre','शिक्षण केंद्र','ಕಲಿಕಾ ಕೇಂದ್ರ','கற்றல் மையம்','అభ్యాస కేంద్రం'],
+navTrack:['Track Order','ऑर्डर ट्रैक करें','ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್','ஆர்டர் கண்காணிப்பு','ఆర్డర్ ట్రాక్'],
+
+/* ---------- hero / features ---------- */
+pillHome:['🚚 Home Delivery','🚚 होम डिलीवरी','🚚 ಮನೆ ಡೆಲಿವರಿ','🚚 வீட்டு டெலிவரி','🚚 హోమ్ డెలివరీ'],
+pillTake:['🏪 Take-away','🏪 टेक-अवे','🏪 ಟೇಕ್‌ಅವೇ','🏪 டேக்-அவே','🏪 టేక్-అవే'],
+pillCall:['📞 Call Booking','📞 कॉल बुकिंग','📞 ಕರೆ ಬುಕಿಂಗ್','📞 அழைப்பு முன்பதிவு','📞 కాల్ బుకింగ్'],
+heroTitle:['Everything your farm & animals need — delivered in minutes.','आपके खेत और पशुओं की हर ज़रूरत — मिनटों में आपके द्वार।','ನಿಮ್ಮ ಜಮೀನು ಮತ್ತು ಪ್ರಾಣಿಗಳಿಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ — ನಿಮಿಷಗಳಲ್ಲಿ ಮನೆಬಾಗಿಲಿಗೆ.','உங்கள் பண்ணை மற்றும் விலங்குகளுக்குத் தேவையான அனைத்தும் — நிமிடங்களில் உங்கள் வீட்டு வாசலில்.','మీ పొలం & పశువులకు కావలసినవన్నీ — నిమిషాల్లో మీ ఇంటి వద్దకే.'],
+heroText:['Fertilizers, designer seeds, pesticides, drip irrigation, silage bags, vitamin supplements, milking machines, vet doctors and soil testing — all under one roof.','उर्वरक, डिज़ाइनर बीज, कीटनाशक, ड्रिप सिंचाई, साइलेज बैग, विटामिन सप्लीमेंट, दूध दुहने की मशीनें, पशु चिकित्सक और मिट्टी जांच — सब एक ही छत के नीचे।','ಗೊಬ್ಬರಗಳು, ಡಿಸೈನರ್ ಬೀಜಗಳು, ಕೀಟನಾಶಕಗಳು, ಹನಿ ನೀರಾವರಿ, ಸೈಲೇಜ್ ಚೀಲಗಳು, ವಿಟಮಿನ್ ಪೂರಕಗಳು, ಹಾಲು ಕರೆಯುವ ಯಂತ್ರಗಳು, ಪಶುವೈದ್ಯರು ಮತ್ತು ಮಣ್ಣು ಪರೀಕ್ಷೆ — ಎಲ್ಲವೂ ಒಂದೇ ಸೂರಿನಡಿ.','உரங்கள், டிசைனர் விதைகள், பூச்சிக்கொல்லிகள், சொட்டு நீர்ப்பாசனம், சைலேஜ் பைகள், வைட்டமின் சப்ளிமெண்ட்கள், பால் கறவை இயந்திரங்கள், கால்நடை மருத்துவர்கள் மற்றும் மண் பரிசோதனை — அனைத்தும் ஒரே இடத்தில்.','ఎరువులు, డిజైనర్ విత్తనాలు, పురుగుమందులు, డ్రిప్ నీటిపారుదల, సైలేజ్ సంచులు, విటమిన్ సప్లిమెంట్లు, పాలు తీసే యంత్రాలు, పశువైద్యులు మరియు మట్టి పరీక్ష — అన్నీ ఒకే చోట.'],
+shopNow:['Shop Now','अभी खरीदें','ಈಗ ಖರೀದಿಸಿ','இப்போதே வாங்குங்கள்','ఇప్పుడే కొనండి'],
+bookCall:['📞 Book a Call','📞 कॉल बुक करें','📞 ಕರೆ ಬುಕ್ ಮಾಡಿ','📞 அழைப்பை முன்பதிவு செய்யுங்கள்','📞 కాల్ బుక్ చేయండి'],
+f1t:['Fast delivery','तेज़ डिलीवरी','ವೇಗದ ಡೆಲಿವರಿ','விரைவு டெலிவரி','వేగవంతమైన డెలివరీ'],
+f1d:['Village-level doorstep delivery','गाँव-गाँव घर तक डिलीवरी','ಹಳ್ಳಿ ಮಟ್ಟದ ಮನೆಬಾಗಿಲು ಡೆಲಿವರಿ','கிராம அளவில் வீட்டு வாசலுக்கு டெலிவரி','గ్రామ స్థాయిలో ఇంటి వద్దకే డెలివరీ'],
+f2t:['Take-away','टेक-अवे','ಟೇಕ್‌ಅವೇ','டேக்-அவே','టేక్-అవే'],
+f2d:['Order online, pick up at store','ऑनलाइन ऑर्डर करें, स्टोर से लें','ಆನ್‌ಲೈನ್ ಆರ್ಡರ್ ಮಾಡಿ, ಅಂಗಡಿಯಲ್ಲಿ ಪಡೆಯಿರಿ','ஆன்லைனில் ஆர்டர் செய்து கடையில் பெறுங்கள்','ఆన్‌లైన్‌లో ఆర్డర్ చేసి స్టోర్‌లో తీసుకోండి'],
+f3t:['Vet & agronomist','पशु चिकित्सक और कृषि विशेषज्ञ','ಪಶುವೈದ್ಯ ಮತ್ತು ಕೃಷಿ ತಜ್ಞ','கால்நடை மருத்துவர் & வேளாண் நிபுணர்','పశువైద్యుడు & వ్యవసాయ నిపుణుడు'],
+f3d:['Book calls with experts','विशेषज्ञों से कॉल बुक करें','ತಜ್ಞರೊಂದಿಗೆ ಕರೆ ಬುಕ್ ಮಾಡಿ','நிபுணர்களுடன் அழைப்பை முன்பதிவு செய்யுங்கள்','నిపుణులతో కాల్ బుక్ చేయండి'],
+f4t:['Customer assistance','ग्राहक सहायता','ಗ್ರಾಹಕ ಸಹಾಯ','வாடிக்கையாளர் உதவி','కస్టమర్ సహాయం'],
+f4d:['Help in local language','स्थानीय भाषा में मदद','ಸ್ಥಳೀಯ ಭಾಷೆಯಲ್ಲಿ ಸಹಾಯ','உள்ளூர் மொழியில் உதவி','స్థానిక భాషలో సహాయం'],
+
+/* ---------- sections / list ---------- */
+secServices:['Farm Services','कृषि सेवाएँ','ಕೃಷಿ ಸೇವೆಗಳು','விவசாய சேவைகள்','వ్యవసాయ సేవలు'],
+secShop:['Shop by Category','श्रेणी के अनुसार खरीदें','ವರ್ಗದ ಪ್ರಕಾರ ಖರೀದಿಸಿ','வகை வாரியாக வாங்குங்கள்','వర్గం ప్రకారం కొనండి'],
+showAll:['Show all','सभी दिखाएँ','ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ','அனைத்தையும் காட்டு','అన్నీ చూపించు'],
+allProducts:['All Products','सभी उत्पाद','ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳು','அனைத்துப் பொருட்கள்','అన్ని ఉత్పత్తులు'],
+resultsFor:['Results for','के लिए परिणाम','ಇದಕ್ಕಾಗಿ ಫಲಿತಾಂಶಗಳು','முடிவுகள்:','ఫలితాలు:'],
+noProducts:['No products found.','कोई उत्पाद नहीं मिला।','ಯಾವುದೇ ಉತ್ಪನ್ನ ಸಿಗಲಿಲ್ಲ.','பொருட்கள் எதுவும் கிடைக்கவில்லை.','ఉత్పత్తులు ఏవీ కనబడలేదు.'],
+sortRel:['Sort: Relevance','क्रमबद्ध: प्रासंगिकता','ವಿಂಗಡಿಸಿ: ಸಂಬಂಧಿತ','வரிசை: பொருத்தம்','క్రమం: సంబంధిత'],
+sortPA:['Price: Low → High','कीमत: कम → ज़्यादा','ಬೆಲೆ: ಕಡಿಮೆ → ಹೆಚ್ಚು','விலை: குறைவு → அதிகம்','ధర: తక్కువ → ఎక్కువ'],
+sortPD:['Price: High → Low','कीमत: ज़्यादा → कम','ಬೆಲೆ: ಹೆಚ್ಚು → ಕಡಿಮೆ','விலை: அதிகம் → குறைவு','ధర: ఎక్కువ → తక్కువ'],
+off:['OFF','छूट','ರಿಯಾಯಿತಿ','தள்ளுபடி','తగ్గింపు'],
+add:['ADD','जोड़ें','ಸೇರಿಸಿ','சேர்','జోడించు'],
+eta:['⚡ 10–30 min','⚡ 10–30 मिनट','⚡ 10–30 ನಿಮಿಷ','⚡ 10–30 நிமிடம்','⚡ 10–30 నిమిషాలు'],
+
+/* ---------- footer / fab ---------- */
+footerAssist:['Customer assistance:','ग्राहक सहायता:','ಗ್ರಾಹಕ ಸಹಾಯ:','வாடிக்கையாளர் உதவி:','కస్టమర్ సహాయం:'],
+footerEdit:['(edit in code)','(कोड में बदलें)','(ಕೋಡ್‌ನಲ್ಲಿ ಬದಲಿಸಿ)','(குறியீட்டில் மாற்றவும்)','(కోడ్‌లో మార్చండి)'],
+footerOpen:['Open 6 AM – 9 PM','खुला: सुबह 6 – रात 9','ತೆರೆದಿರುತ್ತದೆ: ಬೆಳಿಗ್ಗೆ 6 – ರಾತ್ರಿ 9','திறந்திருக்கும்: காலை 6 – இரவு 9','తెరిచి ఉంటుంది: ఉదయం 6 – రాత్రి 9'],
+footerDemo:['Demo storefront – prices and phone numbers are placeholders.','डेमो स्टोर – कीमतें और फ़ोन नंबर नमूने हैं।','ಡೆಮೊ ಅಂಗಡಿ – ಬೆಲೆಗಳು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆಗಳು ಮಾದರಿ ಮಾತ್ರ.','டெமோ கடை – விலைகள் மற்றும் தொலைபேசி எண்கள் மாதிரிகள் மட்டுமே.','డెమో స్టోర్ – ధరలు మరియు ఫోన్ నంబర్లు నమూనాలు మాత్రమే.'],
+fab:['🚨 Emergency Vet','🚨 आपातकालीन पशु चिकित्सक','🚨 ತುರ್ತು ಪಶುವೈದ್ಯ','🚨 அவசர கால்நடை மருத்துவர்','🚨 అత్యవసర పశువైద్యుడు'],
+
+/* ---------- categories ---------- */
+cat_fertilizer:['Fertilizers','उर्वरक','ಗೊಬ್ಬರಗಳು','உரங்கள்','ఎరువులు'],
+cat_seeds:['Seeds','बीज','ಬೀಜಗಳು','விதைகள்','విత్తనాలు'],
+cat_designer:['Designer Seed Breeds','डिज़ाइनर बीज किस्में','ಡಿಸೈನರ್ ಬೀಜ ತಳಿಗಳು','டிசைனர் விதை ரகங்கள்','డిజైనర్ విత్తన రకాలు'],
+cat_plants:['Plants & Saplings','पौधे और पौध','ಗಿಡಗಳು ಮತ್ತು ಸಸಿಗಳು','செடிகள் & நாற்றுகள்','మొక్కలు & నారు'],
+cat_pesticide:['Pesticides','कीटनाशक','ಕೀಟನಾಶಕಗಳು','பூச்சிக்கொல்லிகள்','పురుగుమందులు'],
+cat_tools:['Tools','औज़ार','ಉಪಕರಣಗಳು','கருவிகள்','పనిముట్లు'],
+cat_articulate:['Articulate Tools','जोड़दार औज़ार','ಕೀಲು ಉಪಕರಣಗಳು','மூட்டு கருவிகள்','కీళ్ల పనిముట్లు'],
+cat_silage:['Silage Bags','साइलेज बैग','ಸೈಲೇಜ್ ಚೀಲಗಳು','சைலேஜ் பைகள்','సైలేజ్ సంచులు'],
+cat_vitamin:['Vitamin Supplements','विटामिन सप्लीमेंट','ವಿಟಮಿನ್ ಪೂರಕಗಳು','வைட்டமின் சப்ளிமெண்ட்கள்','విటమిన్ సప్లిమెంట్లు'],
+cat_milking:['Milking Machines','दूध दुहने की मशीनें','ಹಾಲು ಕರೆಯುವ ಯಂತ್ರಗಳು','பால் கறவை இயந்திரங்கள்','పాలు తీసే యంత్రాలు'],
+cat_drip:['Drip Irrigation','ड्रिप सिंचाई','ಹನಿ ನೀರಾವರಿ','சொட்டு நீர்ப்பாசனம்','డ్రిప్ నీటిపారుదల'],
+cat_soil:['Soil Testing','मिट्टी जांच','ಮಣ್ಣು ಪರೀಕ್ಷೆ','மண் பரிசோதனை','మట్టి పరీక్ష'],
+
+/* ---------- services (name / description) ---------- */
+svc_disease_n:['Plant Disease Detection','पौधों के रोग की पहचान','ಸಸ್ಯ ರೋಗ ಪತ್ತೆ','பயிர் நோய் கண்டறிதல்','మొక్కల వ్యాధి గుర్తింపు'],
+svc_disease_d:['Pick symptoms or upload a leaf photo','लक्षण चुनें या पत्ती की फोटो अपलोड करें','ಲಕ್ಷಣಗಳನ್ನು ಆರಿಸಿ ಅಥವಾ ಎಲೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ','அறிகுறிகளைத் தேர்ந்தெடுக்கவும் அல்லது இலை படத்தை பதிவேற்றவும்','లక్షణాలను ఎంచుకోండి లేదా ఆకు ఫోటో అప్‌లోడ్ చేయండి'],
+svc_weather_n:['Weather Forecast','मौसम पूर्वानुमान','ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ','வானிலை முன்னறிவிப்பு','వాతావరణ సూచన'],
+svc_weather_d:['7-day live forecast for your town','आपके शहर का 7 दिन का लाइव पूर्वानुमान','ನಿಮ್ಮ ಊರಿನ 7 ದಿನಗಳ ನೇರ ಮುನ್ಸೂಚನೆ','உங்கள் ஊருக்கான 7 நாள் நேரடி முன்னறிவிப்பு','మీ పట్టణానికి 7 రోజుల ప్రత్యక్ష సూచన'],
+svc_prices_n:['Crop Market Prices','फसल बाज़ार भाव','ಬೆಳೆ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು','பயிர் சந்தை விலைகள்','పంటల మార్కెట్ ధరలు'],
+svc_prices_d:['Mandi rates & trends','मंडी भाव और रुझान','ಮಂಡಿ ದರಗಳು ಮತ್ತು ಪ್ರವೃತ್ತಿ','மண்டி விலைகள் மற்றும் போக்கு','మండీ రేట్లు & ధోరణులు'],
+svc_rental_n:['Machinery Rental','मशीनरी किराया','ಯಂತ್ರೋಪಕರಣ ಬಾಡಿಗೆ','இயந்திர வாடகை','యంత్రాల అద్దె'],
+svc_rental_d:['Tractors, harvesters, sprayers, tillers','ट्रैक्टर, हार्वेस्टर, स्प्रेयर, टिलर','ಟ್ರ್ಯಾಕ್ಟರ್, ಕೊಯ್ಲು ಯಂತ್ರ, ಸಿಂಪಡಣಾ ಯಂತ್ರ, ಟಿಲ್ಲರ್','டிராக்டர், அறுவடை இயந்திரம், தெளிப்பான், டில்லர்','ట్రాక్టర్లు, హార్వెస్టర్లు, స్ప్రేయర్లు, టిల్లర్లు'],
+svc_vet_n:['Emergency Veterinary Assistance','आपातकालीन पशु चिकित्सा सहायता','ತುರ್ತು ಪಶುವೈದ್ಯಕೀಯ ಸಹಾಯ','அவசர கால்நடை உதவி','అత్యవసర పశువైద్య సహాయం'],
+svc_vet_d:['24×7 urgent animal help','24×7 पशुओं के लिए तत्काल मदद','24×7 ಪ್ರಾಣಿಗಳಿಗೆ ತುರ್ತು ನೆರವು','24×7 விலங்குகளுக்கான அவசர உதவி','24×7 జంతువులకు అత్యవసర సహాయం'],
+svc_call_n:['Call Booking','कॉल बुकिंग','ಕರೆ ಬುಕಿಂಗ್','அழைப்பு முன்பதிவு','కాల్ బుకింగ్'],
+svc_call_d:['Book a vet / agronomist / soil expert','पशु चिकित्सक / कृषि विशेषज्ञ / मिट्टी विशेषज्ञ बुक करें','ಪಶುವೈದ್ಯ / ಕೃಷಿ ತಜ್ಞ / ಮಣ್ಣು ತಜ್ಞರನ್ನು ಬುಕ್ ಮಾಡಿ','கால்நடை மருத்துவர் / வேளாண் நிபுணர் / மண் நிபுணரை முன்பதிவு செய்யவும்','పశువైద్యుడు / వ్యవసాయ నిపుణుడు / మట్టి నిపుణుడిని బుక్ చేయండి'],
+svc_soiltest_n:['Soil Testing Service','मिट्टी जांच सेवा','ಮಣ್ಣು ಪರೀಕ್ಷಾ ಸೇವೆ','மண் பரிசோதனை சேவை','మట్టి పరీక్ష సేవ'],
+svc_soiltest_d:['Sample pickup & lab report','नमूना संग्रह और लैब रिपोर्ट','ಮಾದರಿ ಸಂಗ್ರಹ ಮತ್ತು ಲ್ಯಾಬ್ ವರದಿ','மாதிரி சேகரிப்பு மற்றும் ஆய்வக அறிக்கை','నమూనా సేకరణ & ల్యాబ్ నివేదిక'],
+svc_learn_n:['Farmer Learning Centre','किसान शिक्षण केंद्र','ರೈತ ಕಲಿಕಾ ಕೇಂದ್ರ','விவசாயிகள் கற்றல் மையம்','రైతు అభ్యాస కేంద్రం'],
+svc_learn_d:['Short courses & workshops','छोटे कोर्स और कार्यशालाएँ','ಕಿರು ಕೋರ್ಸ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಾಗಾರಗಳು','குறுகிய படிப்புகள் மற்றும் பயிலரங்குகள்','చిన్న కోర్సులు & వర్క్‌షాప్‌లు'],
+svc_track_n:['Order Tracking','ऑर्डर ट्रैकिंग','ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್','ஆர்டர் கண்காணிப்பு','ఆర్డర్ ట్రాకింగ్'],
+svc_track_d:['Track your delivery or take-away','अपनी डिलीवरी या टेक-अवे ट्रैक करें','ನಿಮ್ಮ ಡೆಲಿವರಿ ಅಥವಾ ಟೇಕ್‌ಅವೇ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ','உங்கள் டெலிவரி அல்லது டேக்-அவேயைக் கண்காணிக்கவும்','మీ డెలివరీ లేదా టేక్-అవేను ట్రాక్ చేయండి'],
+svc_help_n:['Customer Assistance','ग्राहक सहायता','ಗ್ರಾಹಕ ಸಹಾಯ','வாடிக்கையாளர் உதவி','కస్టమర్ సహాయం'],
+svc_help_d:['Talk to our support team','हमारी सहायता टीम से बात करें','ನಮ್ಮ ಬೆಂಬಲ ತಂಡದೊಂದಿಗೆ ಮಾತನಾಡಿ','எங்கள் ஆதரவு குழுவுடன் பேசுங்கள்','మా సపోర్ట్ టీమ్‌తో మాట్లాడండి'],
+
+/* ---------- cart / checkout ---------- */
+myCart:['My Cart','मेरी टोकरी','ನನ್ನ ಕಾರ್ಟ್','என் கூடை','నా కార్ట్'],
+cartEmpty:['Your cart is empty','आपकी टोकरी खाली है','ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಿದೆ','உங்கள் கூடை காலியாக உள்ளது','మీ కార్ట్ ఖాళీగా ఉంది'],
+itemsTotal:['Items total','वस्तुओं का कुल','ವಸ್ತುಗಳ ಒಟ್ಟು','பொருட்களின் மொத்தம்','వస్తువుల మొత్తం'],
+deliveryFee:['Delivery fee','डिलीवरी शुल्क','ಡೆಲಿವರಿ ಶುಲ್ಕ','டெலிவரி கட்டணம்','డెలివరీ ఛార్జీ'],
+freeOver:['(free over ₹1000)','(₹1000 से ऊपर मुफ़्त)','(₹1000 ಮೇಲ್ಪಟ್ಟರೆ ಉಚಿತ)','(₹1000க்கு மேல் இலவசம்)','(₹1000 పైన ఉచితం)'],
+grandTotal:['Grand total','कुल राशि','ಒಟ್ಟು ಮೊತ್ತ','மொத்தத் தொகை','మొత్తం'],
+proceed:['Proceed to Checkout','चेकआउट पर जाएँ','ಚೆಕ್‌ಔಟ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ','செக்அவுட்டுக்குச் செல்லுங்கள்','చెక్‌అవుట్‌కు వెళ్ళండి'],
+checkoutT:['Checkout','चेकआउट','ಚೆಕ್‌ಔಟ್','செக்அவுட்','చెక్‌అవుట్'],
+fullName:['Full name','पूरा नाम','ಪೂರ್ಣ ಹೆಸರು','முழு பெயர்','పూర్తి పేరు'],
+addrL:['Delivery address (village, landmark, pincode)','डिलीवरी पता (गाँव, पहचान-चिह्न, पिनकोड)','ಡೆಲಿವರಿ ವಿಳಾಸ (ಹಳ್ಳಿ, ಗುರುತು, ಪಿನ್‌ಕೋಡ್)','டெலிவரி முகவரி (கிராமம், அடையாளம், பின்கோடு)','డెలివరీ చిరునామా (గ్రామం, ల్యాండ్‌మార్క్, పిన్‌కోడ్)'],
+payL:['Payment','भुगतान','ಪಾವತಿ','கட்டணம்','చెల్లింపు'],
+payCOD:['Cash on Delivery / Pay at Store','डिलीवरी पर नकद / स्टोर पर भुगतान','ಡೆಲಿವರಿ ವೇಳೆ ನಗದು / ಅಂಗಡಿಯಲ್ಲಿ ಪಾವತಿ','டெலிவரியில் பணம் / கடையில் செலுத்துதல்','డెలివరీ సమయంలో నగదు / స్టోర్‌లో చెల్లింపు'],
+payUPI:['UPI (pay on delivery)','यूपीआई (डिलीवरी पर भुगतान)','ಯುಪಿಐ (ಡೆಲಿವರಿ ವೇಳೆ ಪಾವತಿ)','யுபிஐ (டெலிவரியில் செலுத்தவும்)','యూపీఐ (డెలివరీ సమయంలో చెల్లింపు)'],
+payCard:['Card on delivery','डिलीवरी पर कार्ड','ಡೆಲಿವರಿ ವೇಳೆ ಕಾರ್ಡ್','டெலிவரியில் கார்டு','డెలివరీ సమయంలో కార్డ్'],
+placeOrder:['Place Order','ऑर्डर करें','ಆರ್ಡರ್ ಮಾಡಿ','ஆர்டர் செய்யுங்கள்','ఆర్డర్ చేయండి'],
+sumItems:['Items','वस्तुएँ','ವಸ್ತುಗಳು','பொருட்கள்','వస్తువులు'],
+sumNoFee:['no delivery fee','कोई डिलीवरी शुल्क नहीं','ಡೆಲಿವರಿ ಶುಲ್ಕ ಇಲ್ಲ','டெலிவரி கட்டணம் இல்லை','డెలివరీ ఛార్జీ లేదు'],
+sumDel:['delivery','डिलीवरी','ಡೆಲಿವರಿ','டெலிவரி','డెలివరీ'],
+pickupNote:['Pick up from store in 15 min after confirmation.','पुष्टि के 15 मिनट बाद स्टोर से ले जाएँ।','ದೃಢೀಕರಣದ 15 ನಿಮಿಷಗಳ ನಂತರ ಅಂಗಡಿಯಿಂದ ಪಡೆಯಿರಿ.','உறுதிப்படுத்திய 15 நிமிடத்தில் கடையில் பெறலாம்.','నిర్ధారణ తర్వాత 15 నిమిషాల్లో స్టోర్ నుండి తీసుకోండి.'],
+deliveryNote:['Estimated delivery: 10–30 minutes in town, 1–3 hrs for villages.','अनुमानित डिलीवरी: शहर में 10–30 मिनट, गाँवों में 1–3 घंटे।','ಅಂದಾಜು ಡೆಲಿವರಿ: ಪಟ್ಟಣದಲ್ಲಿ 10–30 ನಿಮಿಷ, ಹಳ್ಳಿಗಳಲ್ಲಿ 1–3 ಗಂಟೆ.','மதிப்பிடப்பட்ட டெலிவரி: நகரத்தில் 10–30 நிமிடம், கிராமங்களில் 1–3 மணி.','అంచనా డెలివరీ: పట్టణంలో 10–30 నిమిషాలు, గ్రామాల్లో 1–3 గంటలు.'],
+fillErr:['Please fill name, 10-digit phone & address','कृपया नाम, 10 अंकों का फ़ोन और पता भरें','ದಯವಿಟ್ಟು ಹೆಸರು, 10 ಅಂಕಿಯ ಫೋನ್ ಮತ್ತು ವಿಳಾಸ ಭರ್ತಿ ಮಾಡಿ','பெயர், 10 இலக்க தொலைபேசி & முகவரியை நிரப்பவும்','దయచేసి పేరు, 10 అంకెల ఫోన్ & చిరునామా నింపండి'],
+orderPlaced:['Order placed!','ऑर्डर हो गया!','ಆರ್ಡರ್ ಆಯಿತು!','ஆர்டர் செய்யப்பட்டது!','ఆర్డర్ అయింది!'],
+orderIdL:['Order ID','ऑर्डर आईडी','ಆರ್ಡರ್ ಐಡಿ','ஆர்டர் ஐடி','ఆర్డర్ ఐడి'],
+saveId:['Save this ID to track your order.','अपना ऑर्डर ट्रैक करने के लिए यह आईडी सहेजें।','ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಈ ಐಡಿ ಉಳಿಸಿ.','ஆர்டரைக் கண்காணிக்க இந்த ஐடியைச் சேமிக்கவும்.','మీ ఆర్డర్ ట్రాక్ చేయడానికి ఈ ఐడిని భద్రపరచండి.'],
+
+/* ---------- generic form labels / messages ---------- */
+reqReceived:['Request received','अनुरोध प्राप्त हुआ','ಕೋರಿಕೆ ಸ್ವೀಕರಿಸಲಾಗಿದೆ','கோரிக்கை பெறப்பட்டது','అభ్యర్థన అందింది'],
+refL:['Reference','संदर्भ','ಉಲ್ಲೇಖ','குறிப்பு எண்','రెఫరెన్స్'],
+callShortly:['Our team will call you shortly to confirm.','हमारी टीम पुष्टि के लिए जल्द आपको कॉल करेगी।','ನಮ್ಮ ತಂಡ ದೃಢೀಕರಿಸಲು ಶೀಘ್ರದಲ್ಲೇ ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತದೆ.','எங்கள் குழு உறுதிப்படுத்த விரைவில் உங்களை அழைக்கும்.','మా బృందం నిర్ధారణ కోసం త్వరలో మీకు కాల్ చేస్తుంది.'],
+fillAll:['Please fill all required fields','कृपया सभी आवश्यक फ़ील्ड भरें','ದಯವಿಟ್ಟು ಎಲ್ಲಾ ಅಗತ್ಯ ಕ್ಷೇತ್ರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ','தேவையான அனைத்துப் புலங்களையும் நிரப்பவும்','దయచేసి అవసరమైన అన్ని ఫీల్డ్‌లు నింపండి'],
+lbName:['Name','नाम','ಹೆಸರು','பெயர்','పేరు'],
+lbYourName:['Your name','आपका नाम','ನಿಮ್ಮ ಹೆಸರು','உங்கள் பெயர்','మీ పేరు'],
+lbPhone:['Phone','फ़ोन','ಫೋನ್','தொலைபேசி','ఫోన్'],
+lbLocation:['Location','स्थान','ಸ್ಥಳ','இடம்','ప్రదేశం'],
+lbDate:['Date','तारीख','ದಿನಾಂಕ','தேதி','తేదీ'],
+
+/* ---------- plant doctor ---------- */
+dNote:['Select the crop and what you see. This is a guidance tool based on common symptoms — for confirmation, book an agronomist call.','फसल और जो दिख रहा है उसे चुनें। यह सामान्य लक्षणों पर आधारित मार्गदर्शन उपकरण है — पुष्टि के लिए कृषि विशेषज्ञ से कॉल बुक करें।','ಬೆಳೆ ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವುದನ್ನು ಆರಿಸಿ. ಇದು ಸಾಮಾನ್ಯ ಲಕ್ಷಣಗಳ ಆಧಾರದ ಮಾರ್ಗದರ್ಶನ ಸಾಧನ — ದೃಢೀಕರಣಕ್ಕೆ ಕೃಷಿ ತಜ್ಞರ ಕರೆ ಬುಕ್ ಮಾಡಿ.','பயிரையும் நீங்கள் காண்பதையும் தேர்ந்தெடுக்கவும். இது பொதுவான அறிகுறிகளை அடிப்படையாகக் கொண்ட வழிகாட்டி கருவி — உறுதிப்படுத்த வேளாண் நிபுணரின் அழைப்பை முன்பதிவு செய்யவும்.','పంటను, మీరు చూస్తున్న లక్షణాన్ని ఎంచుకోండి. ఇది సాధారణ లక్షణాల ఆధారిత మార్గదర్శక సాధనం — నిర్ధారణ కోసం వ్యవసాయ నిపుణుడి కాల్ బుక్ చేయండి.'],
+dUpload:['Upload leaf photo (optional)','पत्ती की फोटो अपलोड करें (वैकल्पिक)','ಎಲೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (ಐಚ್ಛಿಕ)','இலை படத்தைப் பதிவேற்றவும் (விருப்பம்)','ఆకు ఫోటో అప్‌లోడ్ చేయండి (ఐచ్ఛికం)'],
+dSym:['Main symptom','मुख्य लक्षण','ಮುಖ್ಯ ಲಕ್ಷಣ','முக்கிய அறிகுறி','ప్రధాన లక్షణం'],
+diagnose:['Diagnose','जाँच करें','ಪತ್ತೆ ಮಾಡಿ','கண்டறி','నిర్ధారించండి'],
+dLikely:['Likely','संभावित','ಸಂಭವನೀಯ','சாத்தியம்','అవకాశం'],
+addRec:['+ Add recommended product','+ सुझाया गया उत्पाद जोड़ें','+ ಸೂಚಿಸಿದ ಉತ್ಪನ್ನ ಸೇರಿಸಿ','+ பரிந்துரைக்கப்பட்ட பொருளைச் சேர்','+ సూచించిన ఉత్పత్తిని జోడించండి'],
+addedRec:['Added recommended product','सुझाया गया उत्पाद जोड़ा गया','ಸೂಚಿಸಿದ ಉತ್ಪನ್ನ ಸೇರಿಸಲಾಗಿದೆ','பரிந்துரைக்கப்பட்ட பொருள் சேர்க்கப்பட்டது','సూచించిన ఉత్పత్తి జోడించబడింది'],
+talkAgro:['Talk to agronomist','कृषि विशेषज्ञ से बात करें','ಕೃಷಿ ತಜ್ಞರೊಂದಿಗೆ ಮಾತನಾಡಿ','வேளாண் நிபுணருடன் பேசுங்கள்','వ్యవసాయ నిపుణుడితో మాట్లాడండి'],
+dGuid:['Guidance only — not a lab diagnosis. Always follow label dose and safety instructions.','केवल मार्गदर्शन — लैब जाँच नहीं। हमेशा लेबल पर दी गई मात्रा और सुरक्षा निर्देशों का पालन करें।','ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ — ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆಯಲ್ಲ. ಯಾವಾಗಲೂ ಲೇಬಲ್‌ನ ಪ್ರಮಾಣ ಮತ್ತು ಸುರಕ್ಷತಾ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ.','வழிகாட்டுதல் மட்டுமே — ஆய்வகக் கண்டறிதல் அல்ல. எப்போதும் லேபிளில் உள்ள அளவு மற்றும் பாதுகாப்பு வழிமுறைகளைப் பின்பற்றவும்.','కేవలం మార్గదర్శకం — ల్యాబ్ నిర్ధారణ కాదు. ఎల్లప్పుడూ లేబుల్‌పై ఉన్న మోతాదు & భద్రతా సూచనలు పాటించండి.'],
+thCrop:['Crop','फसल','ಬೆಳೆ','பயிர்','పంట'],
+crop_Tomato:['Tomato','टमाटर','ಟೊಮೆಟೊ','தக்காளி','టమాటా'],
+crop_Chilli:['Chilli','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','మిరప'],
+crop_Paddy:['Paddy','धान','ಭತ್ತ','நெல்','వరి'],
+crop_Maize:['Maize','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','మొక్కజొన్న'],
+crop_Banana:['Banana','केला','ಬಾಳೆ','வாழை','అరటి'],
+crop_Coconut:['Coconut','नारियल','ತೆಂಗು','தென்னை','కొబ్బరి'],
+crop_Other:['Other','अन्य','ಇತರೆ','மற்றவை','ఇతర'],
+sy_spots:['Brown / black spots on leaves','पत्तियों पर भूरे / काले धब्बे','ಎಲೆಗಳ ಮೇಲೆ ಕಂದು / ಕಪ್ಪು ಚುಕ್ಕೆಗಳು','இலைகளில் பழுப்பு / கருப்பு புள்ளிகள்','ఆకులపై గోధుమ / నల్ల మచ్చలు'],
+sy_powder:['White powder on leaves','पत्तियों पर सफेद चूर्ण','ಎಲೆಗಳ ಮೇಲೆ ಬಿಳಿ ಪುಡಿ','இலைகளில் வெள்ளைப் பொடி','ఆకులపై తెల్లని పొడి'],
+sy_yellow:['Yellowing leaves','पत्तियों का पीला पड़ना','ಎಲೆಗಳು ಹಳದಿಯಾಗುವುದು','இலைகள் மஞ்சளாதல்','ఆకులు పసుపు రంగులోకి మారడం'],
+sy_curl:['Leaves curling / crinkled','पत्तियों का मुड़ना / सिकुड़ना','ಎಲೆಗಳು ಸುರುಳಿಯಾಗುವುದು / ಮುದುಡುವುದು','இலைகள் சுருளுதல் / சுருங்குதல்','ఆకులు ముడుచుకోవడం / ముడతలు పడటం'],
+sy_wilt:['Sudden wilting of plant','पौधे का अचानक मुरझाना','ಗಿಡ ಇದ್ದಕ್ಕಿದ್ದಂತೆ ಬಾಡುವುದು','செடி திடீரென வாடுதல்','మొక్క అకస్మాత్తుగా వడలిపోవడం'],
+sy_holes:['Holes / chewed leaves','पत्तियों में छेद / कुतरी हुई पत्तियाँ','ಎಲೆಗಳಲ್ಲಿ ರಂಧ್ರ / ತಿಂದ ಎಲೆಗಳು','இலைகளில் துளைகள் / கடிக்கப்பட்ட இலைகள்','ఆకులలో రంధ్రాలు / తిన్న ఆకులు'],
+sy_rot:['Fruit / root rot','फल / जड़ सड़न','ಹಣ್ಣು / ಬೇರು ಕೊಳೆತ','பழம் / வேர் அழுகல்','కాయ / వేరు కుళ్లు'],
+dg_spots_n:['Leaf spot / Early blight (fungal)','पत्ती धब्बा / अगेती झुलसा (फफूंद)','ಎಲೆ ಚುಕ್ಕೆ / ಆರಂಭಿಕ ಅಂಗಮಾರಿ (ಶಿಲೀಂಧ್ರ)','இலைப்புள்ளி / ஆரம்பகால கருகல் (பூஞ்சை)','ఆకు మచ్చ / ముందస్తు ఎండు తెగులు (శిలీంద్రం)'],
+dg_spots_a:['Remove affected leaves, avoid overhead watering. Spray Mancozeb 2.5 g/litre every 7–10 days.','प्रभावित पत्तियाँ हटाएँ, ऊपर से पानी देने से बचें। हर 7–10 दिन में मैंकोज़ेब 2.5 ग्राम/लीटर का छिड़काव करें।','ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ, ಮೇಲಿನಿಂದ ನೀರು ಹಾಕಬೇಡಿ. ಪ್ರತಿ 7–10 ದಿನಕ್ಕೊಮ್ಮೆ ಮ್ಯಾಂಕೋಜೆಬ್ 2.5 ಗ್ರಾಂ/ಲೀಟರ್ ಸಿಂಪಡಿಸಿ.','பாதிக்கப்பட்ட இலைகளை அகற்றவும், மேலிருந்து நீர் பாய்ச்சுவதைத் தவிர்க்கவும். 7–10 நாட்களுக்கு ஒருமுறை மான்கோசெப் 2.5 கிராம்/லிட்டர் தெளிக்கவும்.','ప్రభావిత ఆకులను తొలగించండి, పైనుండి నీరు పోయవద్దు. ప్రతి 7–10 రోజులకు మాంకోజెబ్ 2.5 గ్రా/లీటర్ పిచికారీ చేయండి.'],
+dg_powder_n:['Powdery mildew','चूर्णिल आसिता (पाउडरी मिल्ड्यू)','ಬೂದಿ ರೋಗ (ಪೌಡರಿ ಮಿಲ್ಡ್ಯೂ)','சாம்பல் நோய் (பவுடரி மில்டியூ)','బూడిద తెగులు (పౌడరీ మిల్డ్యూ)'],
+dg_powder_a:['Spray wettable sulphur 2 g/litre or neem oil 5 ml/litre in the evening.','शाम को घुलनशील सल्फर 2 ग्राम/लीटर या नीम तेल 5 मि.ली/लीटर का छिड़काव करें।','ಸಂಜೆ ವೇಳೆ ನೀರಿನಲ್ಲಿ ಕರಗುವ ಗಂಧಕ 2 ಗ್ರಾಂ/ಲೀಟರ್ ಅಥವಾ ಬೇವಿನ ಎಣ್ಣೆ 5 ಮಿ.ಲೀ/ಲೀಟರ್ ಸಿಂಪಡಿಸಿ.','மாலை நேரத்தில் கரையும் கந்தகம் 2 கிராம்/லிட்டர் அல்லது வேப்ப எண்ணெய் 5 மி.லி/லிட்டர் தெளிக்கவும்.','సాయంత్రం వేళ తడి గంధకం 2 గ్రా/లీటర్ లేదా వేప నూనె 5 మి.లీ/లీటర్ పిచికారీ చేయండి.'],
+dg_yellow_n:['Nitrogen / micronutrient deficiency or root issue','नाइट्रोजन / सूक्ष्म पोषक तत्वों की कमी या जड़ की समस्या','ಸಾರಜನಕ / ಲಘು ಪೋಷಕಾಂಶ ಕೊರತೆ ಅಥವಾ ಬೇರಿನ ಸಮಸ್ಯೆ','நைட்ரஜன் / நுண்ணூட்டச் சத்து குறைபாடு அல்லது வேர்ப் பிரச்சினை','నత్రజని / సూక్ష్మపోషకాల లోపం లేదా వేరు సమస్య'],
+dg_yellow_a:['Test the soil. Apply balanced NPK 19:19:19 foliar spray (5 g/litre) and check drainage.','मिट्टी की जांच कराएँ। संतुलित एनपीके 19:19:19 का पत्तियों पर छिड़काव (5 ग्राम/लीटर) करें और जल निकासी जाँचें।','ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ. ಸಮತೋಲಿತ ಎನ್‌ಪಿಕೆ 19:19:19 ಎಲೆ ಸಿಂಪಡಣೆ (5 ಗ್ರಾಂ/ಲೀಟರ್) ಮಾಡಿ ಮತ್ತು ನೀರು ಬಸಿಯುವಿಕೆ ಪರಿಶೀಲಿಸಿ.','மண்ணைப் பரிசோதிக்கவும். சமச்சீர் என்பிகே 19:19:19 இலைவழித் தெளிப்பு (5 கிராம்/லிட்டர்) செய்து, வடிகாலைச் சரிபார்க்கவும்.','మట్టిని పరీక్షించండి. సమతుల్య ఎన్‌పీకే 19:19:19 ఆకులపై పిచికారీ (5 గ్రా/లీటర్) చేసి, నీటి పారుదల తనిఖీ చేయండి.'],
+dg_curl_n:['Leaf curl virus (whitefly / thrips spread)','पर्ण कुंचन विषाणु (सफेद मक्खी / थ्रिप्स से फैलता है)','ಎಲೆ ಸುರುಳಿ ವೈರಸ್ (ಬಿಳಿ ನೊಣ / ಥ್ರಿಪ್ಸ್ ಮೂಲಕ ಹರಡುತ್ತದೆ)','இலை சுருள் வைரஸ் (வெள்ளை ஈ / த்ரிப்ஸ் மூலம் பரவுகிறது)','ఆకు ముడత వైరస్ (తెల్ల దోమ / తామర పురుగుల ద్వారా వ్యాపిస్తుంది)'],
+dg_curl_a:['Uproot badly infected plants. Control vectors with Imidacloprid 0.3 ml/litre or neem oil. Use yellow sticky traps.','बुरी तरह प्रभावित पौधे उखाड़ दें। इमिडाक्लोप्रिड 0.3 मि.ली/लीटर या नीम तेल से वाहक कीट नियंत्रित करें। पीले चिपचिपे जाल लगाएँ।','ತೀವ್ರವಾಗಿ ಬಾಧಿತ ಗಿಡಗಳನ್ನು ಕಿತ್ತುಹಾಕಿ. ಇಮಿಡಾಕ್ಲೋಪ್ರಿಡ್ 0.3 ಮಿ.ಲೀ/ಲೀಟರ್ ಅಥವಾ ಬೇವಿನ ಎಣ್ಣೆಯಿಂದ ಹರಡುವ ಕೀಟಗಳನ್ನು ನಿಯಂತ್ರಿಸಿ. ಹಳದಿ ಅಂಟು ಬಲೆಗಳನ್ನು ಬಳಸಿ.','மிகவும் பாதிக்கப்பட்ட செடிகளை பிடுங்கி அகற்றவும். இமிடாக்ளோபிரிட் 0.3 மி.லி/லிட்டர் அல்லது வேப்ப எண்ணெயால் பரப்பும் பூச்சிகளைக் கட்டுப்படுத்தவும். மஞ்சள் ஒட்டுப்பொறிகளைப் பயன்படுத்தவும்.','తీవ్రంగా సోకిన మొక్కలను పీకేయండి. ఇమిడాక్లోప్రిడ్ 0.3 మి.లీ/లీటర్ లేదా వేప నూనెతో వ్యాప్తి చేసే పురుగులను అదుపు చేయండి. పసుపు జిగురు అట్టలను వాడండి.'],
+dg_wilt_n:['Bacterial / Fusarium wilt','जीवाणु / फ्यूज़ेरियम म्लानि (उकठा)','ಬ್ಯಾಕ್ಟೀರಿಯಾ / ಫ್ಯೂಸೇರಿಯಂ ಬಾಡುವ ರೋಗ','பாக்டீரியா / ஃபியூசேரியம் வாடல் நோய்','బ్యాక్టీరియా / ఫ్యూజేరియం వడలు తెగులు'],
+dg_wilt_a:['Improve drainage, drench with copper-based fungicide. Rotate crops next season.','जल निकासी सुधारें, कॉपर-आधारित फफूंदनाशक से जड़ों में छिड़काव (ड्रेंच) करें। अगले मौसम में फसल चक्र अपनाएँ।','ನೀರು ಬಸಿಯುವಿಕೆ ಸುಧಾರಿಸಿ, ತಾಮ್ರ ಆಧಾರಿತ ಶಿಲೀಂಧ್ರನಾಶಕದಿಂದ ಬುಡಕ್ಕೆ ಹೊಯ್ಯಿರಿ. ಮುಂದಿನ ಹಂಗಾಮಿನಲ್ಲಿ ಬೆಳೆ ಬದಲಾವಣೆ ಮಾಡಿ.','வடிகாலை மேம்படுத்தி, செம்பு சார்ந்த பூஞ்சைக்கொல்லியை வேரில் ஊற்றவும். அடுத்த பருவத்தில் பயிர் சுழற்சி செய்யவும்.','నీటి పారుదల మెరుగుపరచి, రాగి ఆధారిత శిలీంద్రనాశినిని మొదళ్లలో పోయండి. వచ్చే సీజన్‌లో పంట మార్పిడి చేయండి.'],
+dg_holes_n:['Caterpillar / beetle damage','इल्ली / भृंग (बीटल) से नुकसान','ಕಂಬಳಿ ಹುಳು / ಜೀರುಂಡೆ ಹಾನಿ','கம்பளிப்புழு / வண்டு சேதம்','గొంగళి పురుగు / బీటిల్ నష్టం'],
+dg_holes_a:['Hand-pick larvae, spray Neem oil 5 ml/litre. Use Imidacloprid only if severe.','इल्लियाँ हाथ से चुनकर हटाएँ, नीम तेल 5 मि.ली/लीटर का छिड़काव करें। गंभीर प्रकोप में ही इमिडाक्लोप्रिड का उपयोग करें।','ಹುಳುಗಳನ್ನು ಕೈಯಿಂದ ಆರಿಸಿ ತೆಗೆಯಿರಿ, ಬೇವಿನ ಎಣ್ಣೆ 5 ಮಿ.ಲೀ/ಲೀಟರ್ ಸಿಂಪಡಿಸಿ. ತೀವ್ರವಾಗಿದ್ದರೆ ಮಾತ್ರ ಇಮಿಡಾಕ್ಲೋಪ್ರಿಡ್ ಬಳಸಿ.','புழுக்களைக் கையால் பொறுக்கி அகற்றவும், வேப்ப எண்ணெய் 5 மி.லி/லிட்டர் தெளிக்கவும். கடுமையாக இருந்தால் மட்டுமே இமிடாக்ளோபிரிட் பயன்படுத்தவும்.','పురుగులను చేతితో ఏరివేయండి, వేప నూనె 5 మి.లీ/లీటర్ పిచికారీ చేయండి. తీవ్రంగా ఉంటేనే ఇమిడాక్లోప్రిడ్ వాడండి.'],
+dg_rot_n:['Root / fruit rot (waterlogging, fungal)','जड़ / फल सड़न (जलभराव, फफूंद)','ಬೇರು / ಹಣ್ಣು ಕೊಳೆತ (ನೀರು ನಿಲ್ಲುವಿಕೆ, ಶಿಲೀಂಧ್ರ)','வேர் / பழ அழுகல் (நீர் தேக்கம், பூஞ்சை)','వేరు / కాయ కుళ్లు (నీరు నిలవడం, శిలీంద్రం)'],
+dg_rot_a:['Reduce irrigation, loosen soil, apply Trichoderma or Mancozeb drench.','सिंचाई कम करें, मिट्टी ढीली करें, ट्राइकोडर्मा या मैंकोज़ेब का ड्रेंच दें।','ನೀರಾವರಿ ಕಡಿಮೆ ಮಾಡಿ, ಮಣ್ಣನ್ನು ಸಡಿಲಗೊಳಿಸಿ, ಟ್ರೈಕೋಡರ್ಮಾ ಅಥವಾ ಮ್ಯಾಂಕೋಜೆಬ್ ಬುಡಕ್ಕೆ ಹೊಯ್ಯಿರಿ.','பாசனத்தைக் குறைத்து, மண்ணைத் தளர்த்தி, டிரைக்கோடெர்மா அல்லது மான்கோசெப் வேரில் ஊற்றவும்.','నీటి తడులు తగ్గించి, మట్టిని వదులు చేసి, ట్రైకోడెర్మా లేదా మాంకోజెబ్ మొదళ్లలో పోయండి.'],
+
+/* ---------- weather ---------- */
+wPh:['Enter town / city','शहर / कस्बा लिखें','ಊರು / ನಗರ ನಮೂದಿಸಿ','ஊர் / நகரத்தை உள்ளிடவும்','పట్టణం / నగరం నమోదు చేయండి'],
+wSearch:['Search','खोजें','ಹುಡುಕಿ','தேடு','వెతకండి'],
+wLoading:['Loading…','लोड हो रहा है…','ಲೋಡ್ ಆಗುತ್ತಿದೆ…','ஏற்றுகிறது…','లోడ్ అవుతోంది…'],
+wNow:['Now','अभी','ಈಗ','இப்போது','ఇప్పుడు'],
+wHum:['Humidity','आर्द्रता','ತೇವಾಂಶ','ஈரப்பதம்','తేమ'],
+wWind:['Wind','हवा','ಗಾಳಿ','காற்று','గాలి'],
+wRain:['Rain','बारिश','ಮಳೆ','மழை','వర్షం'],
+wMaxMin:['Max/Min','अधिकतम/न्यूनतम','ಗರಿಷ್ಠ/ಕನಿಷ್ಠ','அதிகபட்சம்/குறைந்தபட்சம்','గరిష్ఠ/కనిష్ఠ'],
+wRainWarn:['🌧️ Rain likely in next 3 days — delay spraying & fertilizer application.','🌧️ अगले 3 दिनों में बारिश की संभावना — छिड़काव और खाद डालना टालें।','🌧️ ಮುಂದಿನ 3 ದಿನಗಳಲ್ಲಿ ಮಳೆ ಸಾಧ್ಯತೆ — ಸಿಂಪಡಣೆ ಮತ್ತು ಗೊಬ್ಬರ ಹಾಕುವುದನ್ನು ಮುಂದೂಡಿ.','🌧️ அடுத்த 3 நாட்களில் மழைக்கு வாய்ப்பு — தெளித்தல் மற்றும் உரமிடுதலைத் தள்ளிவைக்கவும்.','🌧️ రాబోయే 3 రోజుల్లో వర్షం పడే అవకాశం — పిచికారీ & ఎరువులు వేయడం వాయిదా వేయండి.'],
+wGood:['✅ Good window for spraying and field work.','✅ छिड़काव और खेती के कामों के लिए अच्छा समय।','✅ ಸಿಂಪಡಣೆ ಮತ್ತು ಹೊಲದ ಕೆಲಸಕ್ಕೆ ಒಳ್ಳೆಯ ಸಮಯ.','✅ தெளித்தல் மற்றும் வயல் வேலைகளுக்கு நல்ல நேரம்.','✅ పిచికారీ & పొలం పనులకు మంచి సమయం.'],
+wFail:['Could not load forecast (check internet or town name).','पूर्वानुमान लोड नहीं हो सका (इंटरनेट या शहर का नाम जाँचें)।','ಮುನ್ಸೂಚನೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ (ಇಂಟರ್ನೆಟ್ ಅಥವಾ ಊರಿನ ಹೆಸರು ಪರಿಶೀಲಿಸಿ).','முன்னறிவிப்பை ஏற்ற முடியவில்லை (இணையம் அல்லது ஊர் பெயரைச் சரிபார்க்கவும்).','సూచన లోడ్ కాలేదు (ఇంటర్నెట్ లేదా పట్టణం పేరు తనిఖీ చేయండి).'],
+
+/* ---------- mandi prices ---------- */
+pNote:['Sample indicative rates (₹). Connect a mandi API (e.g. data.gov.in Agmarknet) for live data.','नमूना सांकेतिक भाव (₹)। लाइव डेटा के लिए मंडी API (जैसे data.gov.in Agmarknet) जोड़ें।','ಮಾದರಿ ಸೂಚಕ ದರಗಳು (₹). ನೇರ ಡೇಟಾಗಾಗಿ ಮಂಡಿ API (ಉದಾ. data.gov.in Agmarknet) ಜೋಡಿಸಿ.','மாதிரி குறிப்பு விலைகள் (₹). நேரடி தரவுக்கு மண்டி API (எ.கா. data.gov.in Agmarknet) ஐ இணைக்கவும்.','నమూనా సూచిక ధరలు (₹). ప్రత్యక్ష డేటా కోసం మండీ API (ఉదా. data.gov.in Agmarknet) కనెక్ట్ చేయండి.'],
+thUnit:['Unit','इकाई','ಘಟಕ','அலகு','యూనిట్'],
+thPrice:['Price ₹','भाव ₹','ಬೆಲೆ ₹','விலை ₹','ధర ₹'],
+thTrend:['Trend','रुझान','ಪ್ರವೃತ್ತಿ','போக்கு','ధోరణి'],
+pc_tomato:['Tomato','टमाटर','ಟೊಮೆಟೊ','தக்காளி','టమాటా'],
+pc_onion:['Onion','प्याज़','ಈರುಳ್ಳಿ','வெங்காயம்','ఉల్లి'],
+pc_paddy:['Paddy (Common)','धान (सामान्य)','ಭತ್ತ (ಸಾಮಾನ್ಯ)','நெல் (சாதாரண)','వరి (సాధారణ)'],
+pc_maize:['Maize','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','మొక్కజొన్న'],
+pc_chilli:['Chilli (Dry)','मिर्च (सूखी)','ಮೆಣಸಿನಕಾಯಿ (ಒಣ)','மிளகாய் (காய்ந்தது)','మిరప (ఎండు)'],
+pc_coconut:['Coconut','नारियल','ತೆಂಗಿನಕಾಯಿ','தேங்காய்','కొబ్బరి'],
+pc_banana:['Banana','केला','ಬಾಳೆ','வாழை','అరటి'],
+pc_milk:['Milk (Cow)','दूध (गाय)','ಹಾಲು (ಹಸು)','பால் (பசு)','పాలు (ఆవు)'],
+pu_quintal:['Quintal','क्विंटल','ಕ್ವಿಂಟಾಲ್','குவிண்டால்','క్వింటాల్'],
+pu_nuts:['1000 nuts','1000 नारियल','1000 ತೆಂಗಿನಕಾಯಿ','1000 தேங்காய்','1000 కొబ్బరికాయలు'],
+pu_litre:['Litre','लीटर','ಲೀಟರ್','லிட்டர்','లీటర్'],
+
+/* ---------- machinery rental ---------- */
+thMachine:['Machine','मशीन','ಯಂತ್ರ','இயந்திரம்','యంత్రం'],
+thRate:['Rate','दर','ದರ','கட்டணம்','రేటు'],
+perHr:['/hr','/घंटा','/ಗಂಟೆ','/மணி','/గంట'],
+perDay:['/day','/दिन','/ದಿನ','/நாள்','/రోజు'],
+m_tractor:['Tractor with driver','चालक सहित ट्रैक्टर','ಚಾಲಕ ಸಹಿತ ಟ್ರ್ಯಾಕ್ಟರ್','ஓட்டுநருடன் டிராக்டர்','డ్రైవర్‌తో ట్రాక్టర్'],
+m_combine:['Combine Harvester','कंबाइन हार्वेस्टर','ಕಂಬೈನ್ ಹಾರ್ವೆಸ್ಟರ್','கம்பைன் ஹார்வெஸ்டர்','కంబైన్ హార్వెస్టర్'],
+m_rotavator:['Rotavator / Power Tiller','रोटावेटर / पावर टिलर','ರೋಟಾವೇಟರ್ / ಪವರ್ ಟಿಲ್ಲರ್','ரோட்டவேட்டர் / பவர் டில்லர்','రోటావేటర్ / పవర్ టిల్లర్'],
+m_sprayer:['Power Sprayer','पावर स्प्रेयर','ಪವರ್ ಸ್ಪ್ರೇಯರ್','பவர் ஸ்பிரேயர்','పవర్ స్ప్రేయర్'],
+m_seeddrill:['Seed Drill / Planter','सीड ड्रिल / प्लांटर','ಸೀಡ್ ಡ್ರಿಲ್ / ಪ್ಲಾಂಟರ್','விதை விதைப்பான் / நடவு இயந்திரம்','సీడ్ డ్రిల్ / ప్లాంటర్'],
+m_trailer:['Mini Trailer','मिनी ट्रेलर','ಮಿನಿ ಟ್ರೇಲರ್','மினி டிரெய்லர்','మినీ ట్రైలర్'],
+lbHrsDays:['Hours / Days','घंटे / दिन','ಗಂಟೆ / ದಿನ','மணி / நாட்கள்','గంటలు / రోజులు'],
+lbMachine:['Machine','मशीन','ಯಂತ್ರ','இயந்திரம்','యంత్రం'],
+lbFieldLoc:['Field location','खेत का स्थान','ಜಮೀನಿನ ಸ್ಥಳ','வயல் இடம்','పొలం ఉన్న ప్రదేశం'],
+bookMach:['Book Machinery','मशीन बुक करें','ಯಂತ್ರ ಬುಕ್ ಮಾಡಿ','இயந்திரத்தை முன்பதிவு செய்யவும்','యంత్రం బుక్ చేయండి'],
+
+/* ---------- emergency vet ---------- */
+vetWarn:['For life-threatening cases (bloat, difficult calving, poisoning, snake bite) call immediately:','जानलेवा स्थितियों (अफारा, कठिन प्रसव, विषाक्तता, साँप का काटना) में तुरंत कॉल करें:','ಜೀವಕ್ಕೆ ಅಪಾಯವಿರುವ ಸಂದರ್ಭಗಳಲ್ಲಿ (ಹೊಟ್ಟೆ ಉಬ್ಬರ, ಕಷ್ಟಕರ ಹೆರಿಗೆ, ವಿಷಪ್ರಾಶನ, ಹಾವು ಕಡಿತ) ತಕ್ಷಣ ಕರೆ ಮಾಡಿ:','உயிருக்கு ஆபத்தான நிலைகளில் (வயிறு உப்புசம், கடினமான பிரசவம், விஷம், பாம்புக்கடி) உடனே அழைக்கவும்:','ప్రాణాపాయ స్థితుల్లో (కడుపు ఉబ్బరం, కష్టమైన ఈత, విషప్రయోగం, పాము కాటు) వెంటనే కాల్ చేయండి:'],
+callVet:['📞 Call Vet Now','📞 अभी पशु चिकित्सक को कॉल करें','📞 ಈಗಲೇ ಪಶುವೈದ್ಯರಿಗೆ ಕರೆ ಮಾಡಿ','📞 இப்போதே கால்நடை மருத்துவரை அழைக்கவும்','📞 ఇప్పుడే పశువైద్యుడికి కాల్ చేయండి'],
+replaceNum:['(replace number in code)','(कोड में नंबर बदलें)','(ಕೋಡ್‌ನಲ್ಲಿ ಸಂಖ್ಯೆ ಬದಲಿಸಿ)','(குறியீட்டில் எண்ணை மாற்றவும்)','(కోడ్‌లో నంబర్ మార్చండి)'],
+lbAnimal:['Animal','पशु','ಪ್ರಾಣಿ','விலங்கு','జంతువు'],
+lbEmergency:['Emergency','आपातस्थिति','ತುರ್ತು ಸ್ಥಿತಿ','அவசரநிலை','అత్యవసరం'],
+an_cow:['Cow','गाय','ಹಸು','பசு','ఆవు'],
+an_buffalo:['Buffalo','भैंस','ಎಮ್ಮೆ','எருமை','గేదె'],
+an_goat:['Goat / Sheep','बकरी / भेड़','ಮೇಕೆ / ಕುರಿ','ஆடு / செம்மறி','మేక / గొర్రె'],
+an_poultry:['Poultry','मुर्गीपालन','ಕೋಳಿ','கோழி','కోళ్లు'],
+an_dog:['Dog','कुत्ता','ನಾಯಿ','நாய்','కుక్క'],
+an_other:['Other','अन्य','ಇತರೆ','மற்றவை','ఇతర'],
+em_weak:['Not eating / weak','न खाना / कमज़ोरी','ಆಹಾರ ತಿನ್ನುತ್ತಿಲ್ಲ / ಸುಸ್ತು','சாப்பிடவில்லை / பலவீனம்','తినడం లేదు / బలహీనం'],
+em_bloat:['Bloat','अफारा','ಹೊಟ್ಟೆ ಉಬ್ಬರ','வயிறு உப்புசம்','కడుపు ఉబ్బరం'],
+em_calving:['Difficulty in calving','ब्याने में कठिनाई','ಈಯುವಾಗ ತೊಂದರೆ','கன்று ஈனுவதில் சிரமம்','ఈనడంలో ఇబ్బంది'],
+em_injury:['Injury / bleeding','चोट / रक्तस्राव','ಗಾಯ / ರಕ್ತಸ್ರಾವ','காயம் / இரத்தப்போக்கு','గాయం / రక్తస్రావం'],
+em_poison:['Suspected poisoning','संदिग्ध विषाक्तता','ಅನುಮಾನಾಸ್ಪದ ವಿಷಪ್ರಾಶನ','விஷம் அருந்தியிருக்கலாம் என சந்தேகம்','విషప్రయోగం అనుమానం'],
+em_fever:['High fever','तेज़ बुखार','ತೀವ್ರ ಜ್ವರ','அதிக காய்ச்சல்','అధిక జ్వరం'],
+em_other:['Other','अन्य','ಇತರೆ','மற்றவை','ఇతర'],
+reqVet:['Request Vet Visit','पशु चिकित्सक की विज़िट माँगें','ಪಶುವೈದ್ಯರ ಭೇಟಿ ಕೋರಿ','கால்நடை மருத்துவர் வருகையைக் கோரவும்','పశువైద్యుని సందర్శన కోరండి'],
+firstAid:['First-aid tip: keep the animal calm, in shade, with clean water. Do not force-feed medicine.','प्राथमिक उपचार सुझाव: पशु को शांत रखें, छाया में रखें और साफ पानी दें। दवा ज़बरदस्ती न खिलाएँ।','ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ ಸಲಹೆ: ಪ್ರಾಣಿಯನ್ನು ಶಾಂತವಾಗಿ, ನೆರಳಿನಲ್ಲಿ ಇರಿಸಿ, ಶುದ್ಧ ನೀರು ನೀಡಿ. ಬಲವಂತವಾಗಿ ಔಷಧಿ ಕುಡಿಸಬೇಡಿ.','முதலுதவி குறிப்பு: விலங்கை அமைதியாக, நிழலில், சுத்தமான நீருடன் வைத்திருக்கவும். மருந்தை வலுக்கட்டாயமாக புகட்ட வேண்டாம்.','ప్రథమ చికిత్స సూచన: జంతువును ప్రశాంతంగా, నీడలో ఉంచి, శుభ్రమైన నీరు ఇవ్వండి. మందును బలవంతంగా తాగించవద్దు.'],
+
+/* ---------- call booking ---------- */
+lbBookWith:['Book a call with','इनसे कॉल बुक करें','ಇವರೊಂದಿಗೆ ಕರೆ ಬುಕ್ ಮಾಡಿ','இவருடன் அழைப்பை முன்பதிவு செய்யவும்','వీరితో కాల్ బుక్ చేయండి'],
+ex_vet:['Veterinary Doctor','पशु चिकित्सक','ಪಶುವೈದ್ಯರು','கால்நடை மருத்துவர்','పశువైద్యుడు'],
+ex_agro:['Agronomist (crop expert)','कृषि विशेषज्ञ (फसल विशेषज्ञ)','ಕೃಷಿ ತಜ್ಞ (ಬೆಳೆ ತಜ್ಞ)','வேளாண் நிபுணர் (பயிர் நிபுணர்)','వ్యవసాయ నిపుణుడు (పంట నిపుణుడు)'],
+ex_soil:['Soil Testing Expert','मिट्टी जांच विशेषज्ञ','ಮಣ್ಣು ಪರೀಕ್ಷಾ ತಜ್ಞ','மண் பரிசோதனை நிபுணர்','మట్టి పరీక్ష నిపుణుడు'],
+ex_milk:['Milking Machine Technician','दूध दुहने की मशीन तकनीशियन','ಹಾಲು ಕರೆಯುವ ಯಂತ್ರ ತಂತ್ರಜ್ಞ','பால் கறவை இயந்திர தொழில்நுட்பர்','పాలు తీసే యంత్రం సాంకేతిక నిపుణుడు'],
+ex_drip:['Drip Irrigation Designer','ड्रिप सिंचाई डिज़ाइनर','ಹನಿ ನೀರಾವರಿ ವಿನ್ಯಾಸಕ','சொட்டு நீர்ப்பாசன வடிவமைப்பாளர்','డ్రిప్ నీటిపారుదల డిజైనర్'],
+lbSlot:['Time slot','समय स्लॉट','ಸಮಯ ಸ್ಲಾಟ್','நேர இடைவெளி','సమయ స్లాట్'],
+slot1:['9–11 AM','सुबह 9–11','ಬೆಳಿಗ್ಗೆ 9–11','காலை 9–11','ఉదయం 9–11'],
+slot2:['11–1 PM','सुबह 11–दोपहर 1','ಬೆಳಿಗ್ಗೆ 11–ಮಧ್ಯಾಹ್ನ 1','காலை 11–மதியம் 1','ఉదయం 11–మధ్యాహ్నం 1'],
+slot3:['2–4 PM','दोपहर 2–4','ಮಧ್ಯಾಹ್ನ 2–4','மதியம் 2–4','మధ్యాహ్నం 2–4'],
+slot4:['4–6 PM','शाम 4–6','ಸಂಜೆ 4–6','மாலை 4–6','సాయంత్రం 4–6'],
+lbQuestion:['Your question','आपका प्रश्न','ನಿಮ್ಮ ಪ್ರಶ್ನೆ','உங்கள் கேள்வி','మీ ప్రశ్న'],
+confirmBook:['Confirm Booking','बुकिंग की पुष्टि करें','ಬುಕಿಂಗ್ ದೃಢೀಕರಿಸಿ','முன்பதிவை உறுதிசெய்யவும்','బుకింగ్ నిర్ధారించండి'],
+
+/* ---------- soil test ---------- */
+sNote:['We collect your sample, test pH, N-P-K, organic carbon & micronutrients, and send a fertilizer plan. Lab test ₹299.','हम आपका नमूना लेकर pH, एन-पी-के, जैविक कार्बन और सूक्ष्म पोषक तत्वों की जांच करते हैं और उर्वरक योजना भेजते हैं। लैब जांच ₹299।','ನಾವು ನಿಮ್ಮ ಮಾದರಿಯನ್ನು ಸಂಗ್ರಹಿಸಿ pH, ಎನ್-ಪಿ-ಕೆ, ಸಾವಯವ ಇಂಗಾಲ ಮತ್ತು ಲಘು ಪೋಷಕಾಂಶಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ ಗೊಬ್ಬರ ಯೋಜನೆ ಕಳುಹಿಸುತ್ತೇವೆ. ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆ ₹299.','உங்கள் மாதிரியைச் சேகரித்து pH, என்-பி-கே, கரிமக் கார்பன் மற்றும் நுண்ணூட்டச் சத்துகளைப் பரிசோதித்து உர திட்டத்தை அனுப்புவோம். ஆய்வகப் பரிசோதனை ₹299.','మేము మీ నమూనాను సేకరించి pH, ఎన్-పి-కె, సేంద్రియ కర్బనం & సూక్ష్మపోషకాలను పరీక్షించి ఎరువుల ప్రణాళిక పంపుతాము. ల్యాబ్ పరీక్ష ₹299.'],
+lbCropPlanned:['Crop planned','नियोजित फसल','ಯೋಜಿತ ಬೆಳೆ','திட்டமிட்ட பயிர்','ప్లాన్ చేసిన పంట'],
+lbAcres:['Land (acres)','भूमि (एकड़)','ಭೂಮಿ (ಎಕರೆ)','நிலம் (ஏக்கர்)','భూమి (ఎకరాలు)'],
+lbPickup:['Pickup date','संग्रह की तारीख','ಸಂಗ್ರಹ ದಿನಾಂಕ','சேகரிப்பு தேதி','సేకరణ తేదీ'],
+lbFarmAddr:['Farm address','खेत का पता','ಜಮೀನಿನ ವಿಳಾಸ','பண்ணை முகவரி','పొలం చిరునామా'],
+bookPickup:['Book Sample Pickup','नमूना संग्रह बुक करें','ಮಾದರಿ ಸಂಗ್ರಹ ಬುಕ್ ಮಾಡಿ','மாதிரி சேகரிப்பை முன்பதிவு செய்யவும்','నమూనా సేకరణ బుక్ చేయండి'],
+
+/* ---------- learning centre ---------- */
+lc_organic:['Organic Farming Basics','जैविक खेती की मूल बातें','ಸಾವಯವ ಕೃಷಿ ಮೂಲಗಳು','இயற்கை விவசாய அடிப்படைகள்','సేంద్రియ వ్యవసాయ ప్రాథమికాలు'],
+lc_drip:['Drip & Fertigation Setup','ड्रिप और फर्टिगेशन सेटअप','ಹನಿ ನೀರಾವರಿ ಮತ್ತು ಫರ್ಟಿಗೇಷನ್ ಅಳವಡಿಕೆ','சொட்டு நீர் & உரப்பாசன அமைப்பு','డ్రిప్ & ఫెర్టిగేషన్ ఏర్పాటు'],
+lc_dairy:['Dairy: Milking & Mastitis Care','डेयरी: दूध दुहना और थनैला देखभाल','ಡೈರಿ: ಹಾಲು ಕರೆಯುವುದು ಮತ್ತು ಕೆಚ್ಚಲು ಬಾವು ಆರೈಕೆ','பால்பண்ணை: பால் கறத்தல் & மடிவீக்க பராமரிப்பு','పాడి: పాలు తీయడం & పొదుగువాపు సంరక్షణ'],
+lc_silage:['Silage Making Step by Step','चरण-दर-चरण साइलेज बनाना','ಹಂತ ಹಂತವಾಗಿ ಸೈಲೇಜ್ ತಯಾರಿ','படிப்படியாக சைலேஜ் தயாரித்தல்','దశలవారీగా సైలేజ్ తయారీ'],
+lc_soilrep:['Reading Your Soil Report','अपनी मिट्टी रिपोर्ट पढ़ना','ನಿಮ್ಮ ಮಣ್ಣು ವರದಿ ಓದುವುದು','உங்கள் மண் அறிக்கையைப் படித்தல்','మీ మట్టి నివేదిక చదవడం'],
+lc_ipm:['Integrated Pest Management','एकीकृत कीट प्रबंधन','ಸಮಗ್ರ ಕೀಟ ನಿರ್ವಹಣೆ','ஒருங்கிணைந்த பூச்சி மேலாண்மை','సమగ్ర చీడపీడల నిర్వహణ'],
+hrs:['hrs','घंटे','ಗಂಟೆ','மணி','గంటలు'],
+free:['Free','निःशुल्क','ಉಚಿತ','இலவசம்','ఉచితం'],
+enrol:['Enrol','दाखिला लें','ನೋಂದಾಯಿಸಿ','சேரவும்','నమోదు'],
+enrolled:['Enrolled! We will message you the schedule.','दाखिला हो गया! हम आपको समय-सारणी संदेश से भेजेंगे।','ನೋಂದಣಿ ಆಯಿತು! ವೇಳಾಪಟ್ಟಿಯನ್ನು ಸಂದೇಶದ ಮೂಲಕ ಕಳುಹಿಸುತ್ತೇವೆ.','சேர்ந்துவிட்டீர்கள்! அட்டவணையை செய்தியாக அனுப்புவோம்.','నమోదు అయింది! షెడ్యూల్‌ను సందేశం ద్వారా పంపుతాము.'],
+
+/* ---------- order tracking ---------- */
+trPh:['Order ID e.g. AGM123456','ऑर्डर आईडी जैसे AGM123456','ಆರ್ಡರ್ ಐಡಿ ಉದಾ. AGM123456','ஆர்டர் ஐடி எ.கா. AGM123456','ఆర్డర్ ఐడి ఉదా. AGM123456'],
+trackBtn:['Track','ट्रैक करें','ಟ್ರ್ಯಾಕ್','கண்காணி','ట్రాక్'],
+noOrder:['No order found with that ID on this device.','इस डिवाइस पर इस आईडी का कोई ऑर्डर नहीं मिला।','ಈ ಸಾಧನದಲ್ಲಿ ಈ ಐಡಿಯ ಆರ್ಡರ್ ಸಿಗಲಿಲ್ಲ.','இந்தச் சாதனத்தில் இந்த ஐடிக்கான ஆர்டர் இல்லை.','ఈ పరికరంలో ఈ ఐడితో ఆర్డర్ కనబడలేదు.'],
+st_confirmed:['Confirmed','पुष्टि हुई','ದೃಢೀಕರಿಸಲಾಗಿದೆ','உறுதியானது','నిర్ధారించబడింది'],
+st_packing:['Packing','पैकिंग','ಪ್ಯಾಕಿಂಗ್','பேக்கிங்','ప్యాకింగ్'],
+st_out:['Out for delivery','डिलीवरी के लिए निकला','ಡೆಲಿವರಿಗೆ ಹೊರಟಿದೆ','டெலிவரிக்கு புறப்பட்டது','డెలివరీకి బయలుదేరింది'],
+st_delivered:['Delivered','पहुँचा दिया','ತಲುಪಿಸಲಾಗಿದೆ','டெலிவரி ஆனது','డెలివరీ అయింది'],
+st_ready:['Ready for pickup','लेने के लिए तैयार','ಪಡೆಯಲು ಸಿದ್ಧ','எடுக்கத் தயார்','తీసుకోవడానికి సిద్ధం'],
+st_collected:['Collected','ले लिया गया','ಪಡೆಯಲಾಗಿದೆ','பெற்றுக்கொள்ளப்பட்டது','తీసుకున్నారు'],
+trDemo:['Demo: status auto-advances with time. Connect a backend for real tracking.','डेमो: स्थिति समय के साथ अपने-आप बदलती है। असली ट्रैकिंग के लिए बैकएंड जोड़ें।','ಡೆಮೊ: ಸ್ಥಿತಿ ಸಮಯದೊಂದಿಗೆ ತಾನಾಗಿ ಬದಲಾಗುತ್ತದೆ. ನಿಜವಾದ ಟ್ರ್ಯಾಕಿಂಗ್‌ಗೆ ಬ್ಯಾಕೆಂಡ್ ಜೋಡಿಸಿ.','டெமோ: நிலை நேரத்துடன் தானாக மாறும். உண்மையான கண்காணிப்புக்கு பேக்எண்டை இணைக்கவும்.','డెమో: స్థితి సమయంతో పాటు ఆటోమేటిక్‌గా మారుతుంది. నిజమైన ట్రాకింగ్ కోసం బ్యాకెండ్ కనెక్ట్ చేయండి.'],
+
+/* ---------- customer assistance ---------- */
+hHours:['6 AM – 9 PM, all days','सुबह 6 – रात 9 बजे, सभी दिन','ಬೆಳಿಗ್ಗೆ 6 – ರಾತ್ರಿ 9, ಎಲ್ಲ ದಿನಗಳು','காலை 6 – இரவு 9, எல்லா நாட்களும்','ఉదయం 6 – రాత్రి 9, అన్ని రోజులు'],
+chatUs:['Chat with us','हमसे चैट करें','ನಮ್ಮೊಂದಿಗೆ ಚಾಟ್ ಮಾಡಿ','எங்களுடன் அரட்டையடிக்கவும்','మాతో చాట్ చేయండి'],
+lbMessageUs:['Message us','हमें संदेश भेजें','ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ','எங்களுக்கு செய்தி அனுப்புங்கள்','మాకు సందేశం పంపండి'],
+send:['Send','भेजें','ಕಳುಹಿಸಿ','அனுப்பு','పంపండి']
+};
+
+/* Product names: [hi, kn, ta, te]  (English names live in the P array below) */
+const PN={
+1:['यूरिया 46% N','ಯೂರಿಯಾ 46% N','யூரியா 46% N','యూరియా 46% N'],
+2:['डीएपी उर्वरक','ಡಿಎಪಿ ಗೊಬ್ಬರ','டிஏபி உரம்','డీఏపీ ఎరువు'],
+3:['एनपीके 19:19:19 जल-घुलनशील','ಎನ್‌ಪಿಕೆ 19:19:19 ನೀರಿನಲ್ಲಿ ಕರಗುವ','என்பிகே 19:19:19 நீரில் கரையும்','ఎన్‌పీకే 19:19:19 నీటిలో కరిగేది'],
+4:['वर्मीकम्पोस्ट जैविक','ಎರೆಹುಳು ಗೊಬ್ಬರ (ಸಾವಯವ)','மண்புழு உரம் (இயற்கை)','వర్మీకంపోస్ట్ (సేంద్రియ)'],
+5:['हाइब्रिड टमाटर बीज','ಹೈಬ್ರಿಡ್ ಟೊಮೆಟೊ ಬೀಜಗಳು','ஹைபிரிட் தக்காளி விதைகள்','హైబ్రిడ్ టమాటా విత్తనాలు'],
+6:['मिर्च बीज (तीखी)','ಮೆಣಸಿನಕಾಯಿ ಬೀಜಗಳು (ಖಾರ)','மிளகாய் விதைகள் (காரம்)','మిరప విత్తనాలు (ఘాటు)'],
+7:['धान बीज (अधिक उपज)','ಭತ್ತದ ಬೀಜ (ಹೆಚ್ಚು ಇಳುವರಿ)','நெல் விதை (அதிக மகசூல்)','వరి విత్తనాలు (అధిక దిగుబడి)'],
+8:['नेपियर घास कटिंग','ನೇಪಿಯರ್ ಹುಲ್ಲಿನ ತುಂಡುಗಳು','நேப்பியர் புல் கரணைகள்','నేపియర్ గడ్డి కాండాలు'],
+9:['डिज़ाइनर हाइब्रिड मक्का','ಡಿಸೈನರ್ ಹೈಬ್ರಿಡ್ ಮೆಕ್ಕೆಜೋಳ','டிசைனர் ஹைபிரிட் மக்காச்சோளம்','డిజైనర్ హైబ్రిడ్ మొక్కజొన్న'],
+10:['डिज़ाइनर खीरा F1','ಡಿಸೈನರ್ ಸೌತೆಕಾಯಿ F1','டிசைனர் வெள்ளரி F1','డిజైనర్ దోసకాయ F1'],
+11:['डिज़ाइनर हाइब्रिड बैंगन','ಡಿಸೈನರ್ ಹೈಬ್ರಿಡ್ ಬದನೆ','டிசைனர் ஹைபிரிட் கத்தரி','డిజైనర్ హైబ్రిడ్ వంకాయ'],
+12:['आम कलमी पौधा','ಮಾವಿನ ಕಸಿ ಸಸಿ','ஒட்டு மாங்கன்று','మామిడి అంటు మొక్క'],
+13:['नारियल हाइब्रिड पौधा','ತೆಂಗಿನ ಹೈಬ್ರಿಡ್ ಸಸಿ','ஹைபிரிட் தென்னங்கன்று','కొబ్బరి హైబ్రిడ్ మొక్క'],
+14:['करी पत्ता पौधा','ಕರಿಬೇವಿನ ಗಿಡ','கறிவேப்பிலை செடி','కరివేపాకు మొక్క'],
+15:['नीम तेल जैव-कीटनाशक','ಬೇವಿನ ಎಣ್ಣೆ ಜೈವಿಕ ಕೀಟನಾಶಕ','வேப்ப எண்ணெய் உயிரி பூச்சிக்கொல்லி','వేప నూనె జీవ పురుగుమందు'],
+16:['इमिडाक्लोप्रिड कीटनाशक','ಇಮಿಡಾಕ್ಲೋಪ್ರಿಡ್ ಕೀಟನಾಶಕ','இமிடாக்ளோபிரிட் பூச்சிக்கொல்லி','ఇమిడాక్లోప్రిడ్ పురుగుమందు'],
+17:['मैंकोज़ेब फफूंदनाशक','ಮ್ಯಾಂಕೋಜೆಬ್ ಶಿಲೀಂಧ್ರನಾಶಕ','மான்கோசெப் பூஞ்சைக்கொல்லி','మాంకోజెబ్ శిలీంద్రనాశిని'],
+18:['खरपतवारनाशक ग्लाइफोसेट','ಕಳೆನಾಶಕ ಗ್ಲೈಫೋಸೇಟ್','களைக்கொல்லி கிளைபோசேட்','కలుపు మందు గ్లైఫోసేట్'],
+19:['नैपसैक स्प्रेयर','ನ್ಯಾಪ್‌ಸ್ಯಾಕ್ ಸಿಂಪಡಣಾ ಯಂತ್ರ','முதுகுத் தெளிப்பான்','భుజం స్ప్రేయర్ (నాప్‌సాక్)'],
+20:['बागवानी फावड़ा (स्टील)','ತೋಟದ ಸನಿಕೆ (ಸ್ಟೀಲ್)','தோட்ட மண்வெட்டி (எஃகு)','తోట పార (స్టీల్)'],
+21:['हँसिया (हाथ से कटाई)','ಕುಡುಗೋಲು (ಕೈ ಕೊಯ್ಲು)','அரிவாள் (கை அறுவடை)','కొడవలి (చేతి కోత)'],
+22:['कटाई-छंटाई कैंची','ಸಮರುವಿಕೆ ಕತ್ತರಿ','கவாத்து கத்தரிக்கோல்','కత్తిరింపు కత్తెర'],
+23:['जोड़दार पोल प्रूनर','ಕೀಲು ಕಂಬ ಸಮರುವಿಕೆ ಯಂತ್ರ','மூட்டு கம்பு கவாத்து கருவி','కీళ్ల పోల్ ప్రూనర్'],
+24:['कलम चाकू','ಕಸಿ ಚಾಕು','ஒட்டு கட்டும் கத்தி','అంటు కత్తి'],
+25:['साइलेज बैग (भारी UV)','ಸೈಲೇಜ್ ಚೀಲ (ಹೆವಿ UV)','சைலேஜ் பை (கனரக UV)','సైలేజ్ సంచి (హెవీ UV)'],
+26:['साइलेज बैग थोक पैक','ಸೈಲೇಜ್ ಚೀಲ ಬಲ್ಕ್ ಪ್ಯಾಕ್','சைலேஜ் பை மொத்த பேக்','సైలేజ్ సంచి బల్క్ ప్యాక్'],
+27:['साइलेज इनोकुलेंट','ಸೈಲೇಜ್ ಇನಾಕ್ಯುಲೆಂಟ್','சைலேஜ் இனாகுலன்ட்','సైలేజ్ ఇనాక్యులెంట్'],
+28:['पशु खनिज मिश्रण','ಜಾನುವಾರು ಖನಿಜ ಮಿಶ್ರಣ','கால்நடை தாதுக் கலவை','పశువుల ఖనిజ మిశ్రమం'],
+29:['कैल्शियम + विटामिन D3 लिक्विड','ಕ್ಯಾಲ್ಸಿಯಂ + ವಿಟಮಿನ್ D3 ದ್ರವ','கால்சியம் + வைட்டமின் D3 திரவம்','కాల్షియం + విటమిన్ D3 ద్రవం'],
+30:['पोल्ट्री विटामिन प्रीमिक्स','ಕೋಳಿ ವಿಟಮಿನ್ ಪ್ರೀಮಿಕ್ಸ್','கோழி வைட்டமின் பிரிமிக்ஸ்','కోళ్ల విటమిన్ ప్రీమిక్స్'],
+31:['पोर्टेबल दूध दुहने की मशीन (1 गाय)','ಪೋರ್ಟಬಲ್ ಹಾಲು ಕರೆಯುವ ಯಂತ್ರ (1 ಹಸು)','எடுத்துச் செல்லும் பால் கறவை இயந்திரம் (1 மாடு)','పోర్టబుల్ పాలు తీసే యంత్రం (1 ఆవు)'],
+32:['डबल बकेट दूध दुहने की मशीन','ಡಬಲ್ ಬಕೆಟ್ ಹಾಲು ಕರೆಯುವ ಯಂತ್ರ','இரட்டை வாளி பால் கறவை இயந்திரம்','డబుల్ బకెట్ పాలు తీసే యంత్రం'],
+33:['स्टील दूध कैन','ಸ್ಟೀಲ್ ಹಾಲಿನ ಕ್ಯಾನ್','எஃகு பால் கேன்','స్టీల్ పాల క్యాన్'],
+34:['ड्रिप सिंचाई किट (1 एकड़)','ಹನಿ ನೀರಾವರಿ ಕಿಟ್ (1 ಎಕರೆ)','சொட்டு நீர்ப்பாசன கிட் (1 ஏக்கர்)','డ్రిప్ నీటిపారుదల కిట్ (1 ఎకరా)'],
+35:['ड्रिप लेटरल पाइप 16mm','ಹನಿ ಲ್ಯಾಟರಲ್ ಪೈಪ್ 16mm','சொட்டு லேட்டரல் குழாய் 16mm','డ్రిప్ లేటరల్ పైపు 16mm'],
+36:['इनलाइन एमिटर 4 LPH','ಇನ್‌ಲೈನ್ ಎಮಿಟರ್ 4 LPH','இன்லைன் எமிட்டர் 4 LPH','ఇన్‌లైన్ ఎమిటర్లు 4 LPH'],
+37:['मिट्टी जांच किट (NPK + pH)','ಮಣ್ಣು ಪರೀಕ್ಷಾ ಕಿಟ್ (NPK + pH)','மண் பரிசோதனை கிட் (NPK + pH)','మట్టి పరీక్ష కిట్ (NPK + pH)'],
+38:['लैब मिट्टी जांच – पूरी रिपोर्ट','ಲ್ಯಾಬ್ ಮಣ್ಣು ಪರೀಕ್ಷೆ – ಪೂರ್ಣ ವರದಿ','ஆய்வக மண் பரிசோதனை – முழு அறிக்கை','ల్యాబ్ మట్టి పరీక్ష – పూర్తి నివేదిక']
+};
+
+/* Unit words: [hi, kn, ta, te] — used to translate strings like "50 kg bag" */
+const UW={
+kg:['किलो','ಕೆ.ಜಿ','கிலோ','కిలో'], g:['ग्राम','ಗ್ರಾಂ','கிராம்','గ్రాము'],
+ml:['मि.ली','ಮಿ.ಲೀ','மி.லி','మి.లీ'], litre:['लीटर','ಲೀಟರ್','லிட்டர்','లీటర్'],
+pc:['नग','ಪೀಸ್','எண்','ముక్క'], pcs:['नग','ಪೀಸ್','எண்கள்','ముక్కలు'],
+bag:['बोरी','ಚೀಲ','மூட்டை','బస్తా'], pack:['पैक','ಪ್ಯಾಕ್','பேக்','ప్యాక్'],
+plant:['पौधा','ಗಿಡ','செடி','మొక్క'], micron:['माइक्रोन','ಮೈಕ್ರಾನ್','மைக்ரான்','మైక్రాన్'],
+roll:['रोल','ರೋಲ್','ரோல்','రోల్'], inch:['इंच','ಇಂಚು','அங்குலம்','అంగుళం'], m:['मी','ಮೀ','மீ','మీ']
+};
+const UP={
+'Complete set':['पूरा सेट','ಪೂರ್ಣ ಸೆಟ್','முழு செட்','పూర్తి సెట్'],
+'Single bucket':['सिंगल बकेट','ಸಿಂಗಲ್ ಬಕೆಟ್','ஒற்றை வாளி','సింగిల్ బకెట్'],
+'2 cows':['2 गायें','2 ಹಸುಗಳು','2 மாடுகள்','2 ఆవులు'],
+'Telescopic':['टेलीस्कोपिक','ಟೆಲಿಸ್ಕೋಪಿಕ್','டெலஸ்கோப்பிக்','టెలిస్కోపిక్'],
+'Home kit':['होम किट','ಹೋಮ್ ಕಿಟ್','ஹோம் கிட்','హోమ్ కిట్'],
+'Sample pickup':['नमूना संग्रह','ಮಾದರಿ ಸಂಗ್ರಹ','மாதிரி சேகரிப்பு','నమూనా సేకరణ']
+};
+
+const LI=()=>LANGS.indexOf(lang);                       // index of current language
+const t=k=>{const a=T[k];if(!a)return k;return a[LI()]||a[0]};   // translate UI key, fall back to English
+const pname=p=>lang==='en'?p.n:((PN[p.id]||[])[LI()-1]||p.n);   // translated product name
+const punit=u=>{
+  if(lang==='en')return u;
+  const i=LI()-1;
+  if(UP[u])return UP[u][i];
+  return u.replace(/\b(kg|ml|litre|pcs|pc|bag|pack|plant|micron|roll|inch|g|m)\b/g,w=>UW[w][i]);
+};
+
+/* ============ DATA ============ */
+// To use real photos: add  img:"images/urea.jpg"  to any product. Otherwise a tile with an emoji is shown.
+const CATS=[
+ {id:'fertilizer',n:'Fertilizers',i:'🧪',c:'#e6f4d8'},
+ {id:'seeds',n:'Seeds',i:'🌱',c:'#fdf1d0'},
+ {id:'designer',n:'Designer Seed Breeds',i:'🌽',c:'#ffe7c9'},
+ {id:'plants',n:'Plants & Saplings',i:'🪴',c:'#d9f2e0'},
+ {id:'pesticide',n:'Pesticides',i:'🧴',c:'#fde0e0'},
+ {id:'tools',n:'Tools',i:'🛠️',c:'#e5e8f2'},
+ {id:'articulate',n:'Articulate Tools',i:'✂️',c:'#ece2f5'},
+ {id:'silage',n:'Silage Bags',i:'🛍️',c:'#e8efe0'},
+ {id:'vitamin',n:'Vitamin Supplements',i:'💊',c:'#fff0d6'},
+ {id:'milking',n:'Milking Machines',i:'🥛',c:'#e2f1fb'},
+ {id:'drip',n:'Drip Irrigation',i:'💧',c:'#d8eefa'},
+ {id:'soil',n:'Soil Testing',i:'🧫',c:'#efe4d6'}
+];
+const P=[
+ {id:1,n:'Urea 46% N',u:'50 kg bag',p:300,m:340,c:'fertilizer',e:'🧪'},
+ {id:2,n:'DAP Fertilizer',u:'50 kg bag',p:1350,m:1450,c:'fertilizer',e:'🧪'},
+ {id:3,n:'NPK 19:19:19 Water Soluble',u:'1 kg',p:260,m:300,c:'fertilizer',e:'🧪'},
+ {id:4,n:'Vermicompost Organic',u:'5 kg',p:150,m:200,c:'fertilizer',e:'♻️'},
+ {id:5,n:'Hybrid Tomato Seeds',u:'10 g pack',p:180,m:220,c:'seeds',e:'🍅'},
+ {id:6,n:'Chilli Seeds (Hot Pepper)',u:'10 g pack',p:120,m:150,c:'seeds',e:'🌶️'},
+ {id:7,n:'Paddy Seeds (High Yield)',u:'5 kg',p:420,m:480,c:'seeds',e:'🌾'},
+ {id:8,n:'Napier Grass Cuttings',u:'100 pcs',p:350,m:400,c:'seeds',e:'🌿'},
+ {id:9,n:'Designer Hybrid Maize',u:'4 kg pack',p:950,m:1100,c:'designer',e:'🌽'},
+ {id:10,n:'Designer Cucumber F1',u:'25 g pack',p:480,m:560,c:'designer',e:'🥒'},
+ {id:11,n:'Designer Hybrid Brinjal',u:'10 g pack',p:340,m:399,c:'designer',e:'🍆'},
+ {id:12,n:'Mango Grafted Sapling',u:'1 plant',p:250,m:300,c:'plants',e:'🥭'},
+ {id:13,n:'Coconut Hybrid Sapling',u:'1 plant',p:320,m:380,c:'plants',e:'🥥'},
+ {id:14,n:'Curry Leaf Plant',u:'1 plant',p:60,m:80,c:'plants',e:'🌿'},
+ {id:15,n:'Neem Oil Bio-Pesticide',u:'1 litre',p:380,m:450,c:'pesticide',e:'🧴'},
+ {id:16,n:'Imidacloprid Insecticide',u:'250 ml',p:290,m:340,c:'pesticide',e:'🧴'},
+ {id:17,n:'Mancozeb Fungicide',u:'500 g',p:210,m:250,c:'pesticide',e:'🍄'},
+ {id:18,n:'Weedicide Glyphosate',u:'1 litre',p:420,m:480,c:'pesticide',e:'🌾'},
+ {id:19,n:'Knapsack Sprayer',u:'16 litre',p:1650,m:1999,c:'tools',e:'💦'},
+ {id:20,n:'Garden Spade (Steel)',u:'1 pc',p:380,m:450,c:'tools',e:'⛏️'},
+ {id:21,n:'Sickle (Hand Harvester)',u:'1 pc',p:180,m:220,c:'tools',e:'🌾'},
+ {id:22,n:'Pruning Secateur',u:'8 inch',p:420,m:520,c:'articulate',e:'✂️'},
+ {id:23,n:'Articulated Pole Pruner',u:'Telescopic',p:1250,m:1500,c:'articulate',e:'🪓'},
+ {id:24,n:'Grafting Knife',u:'1 pc',p:220,m:280,c:'articulate',e:'🔪'},
+ {id:25,n:'Silage Bag (Heavy UV)',u:'200 micron, 1 pc',p:850,m:999,c:'silage',e:'🛍️'},
+ {id:26,n:'Silage Bag Bulk Pack',u:'10 pcs',p:7800,m:9000,c:'silage',e:'📦'},
+ {id:27,n:'Silage Inoculant',u:'500 g',p:560,m:650,c:'silage',e:'🧫'},
+ {id:28,n:'Cattle Mineral Mixture',u:'5 kg',p:620,m:720,c:'vitamin',e:'💊'},
+ {id:29,n:'Calcium + Vit D3 Liquid',u:'1 litre',p:480,m:560,c:'vitamin',e:'🥛'},
+ {id:30,n:'Poultry Vitamin Premix',u:'1 kg',p:340,m:400,c:'vitamin',e:'🐔'},
+ {id:31,n:'Portable Milking Machine (1 cow)',u:'Single bucket',p:24500,m:28000,c:'milking',e:'🐄'},
+ {id:32,n:'Double Bucket Milking Machine',u:'2 cows',p:39800,m:45000,c:'milking',e:'🥛'},
+ {id:33,n:'Milk Can Steel',u:'20 litre',p:1450,m:1700,c:'milking',e:'🥫'},
+ {id:34,n:'Drip Irrigation Kit (1 acre)',u:'Complete set',p:14500,m:17000,c:'drip',e:'💧'},
+ {id:35,n:'Drip Lateral Pipe 16mm',u:'400 m roll',p:3200,m:3800,c:'drip',e:'🪠'},
+ {id:36,n:'Inline Emitters 4 LPH',u:'100 pcs',p:520,m:620,c:'drip',e:'💧'},
+ {id:37,n:'Soil Testing Kit (NPK + pH)',u:'Home kit',p:650,m:800,c:'soil',e:'🧫'},
+ {id:38,n:'Lab Soil Test – Full Report',u:'Sample pickup',p:299,m:450,c:'soil',e:'🔬'}
+];
+const SVC=[
+ {id:'disease',i:'🍃'},{id:'weather',i:'⛅'},{id:'prices',i:'📈'},{id:'rental',i:'🚜'},{id:'vet',i:'🚨'},
+ {id:'call',i:'📞'},{id:'soiltest',i:'🧫'},{id:'learn',i:'🎓'},{id:'track',i:'📦'},{id:'help',i:'🎧'}
+];
+const SICON=Object.fromEntries(SVC.map(s=>[s.id,s.i]));
+const BG={fertilizer:'#e6f4d8',seeds:'#fdf1d0',designer:'#ffe7c9',plants:'#d9f2e0',pesticide:'#fde0e0',tools:'#e5e8f2',articulate:'#ece2f5',silage:'#e8efe0',vitamin:'#fff0d6',milking:'#e2f1fb',drip:'#d8eefa',soil:'#efe4d6'};
+
+/* ============ STATE ============ */
+let cart=JSON.parse(localStorage.getItem('av_cart')||'{}');
+let cat='all';
+let curModal=null;   // remembers which modal is open so it can re-render when language changes
+const $=id=>document.getElementById(id);
+const rs=n=>n.toLocaleString('en-IN');
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function save(){localStorage.setItem('av_cart',JSON.stringify(cart))}
+const catName=id=>t('cat_'+id);
+const modeLabel=m=>m==='Take-away'?t('pillTake'):t('pillHome');
+
+/* ============ LANGUAGE SWITCHING ============ */
+function applyStatic(){
+  document.documentElement.lang=lang;
+  document.title=t('title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $('lang').value=lang;
+  $('locTxt').textContent=localStorage.getItem('av_loc')||t('tapLoc');
+  $('footCats').textContent=CATS.map(c=>catName(c.id)).join(' · ');
+}
+function setLang(l){
+  if(!LANGS.includes(l))return;
+  lang=l;localStorage.setItem('av_lang',l);
+  applyStatic();renderCats();renderSvc();renderProducts();updateCart();
+  if($('drawer').classList.contains('on'))drawCart();
+  if($('modal').classList.contains('on')&&curModal){
+    if(curModal.checkout)checkout(true); else openSvc(curModal.id,curModal.arg);
+  }
+}
+
+/* ============ RENDER ============ */
+function renderCats(){
+  $('cats').innerHTML=CATS.map(c=>`<div class="cat ${cat===c.id?'on':''}" onclick="setCat('${c.id}')"><div class="ic" style="margin:0">${c.i}</div><div>${catName(c.id)}</div></div>`).join('');
+}
+function setCat(c){cat=c;renderCats();renderProducts();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function renderProducts(){
+  const q=$('q').value.trim().toLowerCase(), s=$('sort').value;
+  let list=P.filter(p=>(cat==='all'||p.c===cat)&&(!q||(p.n+' '+pname(p)+' '+p.c+' '+catName(p.c)+' '+p.u+' '+punit(p.u)).toLowerCase().includes(q)));
+  if(s==='pa')list.sort((a,b)=>a.p-b.p); if(s==='pd')list.sort((a,b)=>b.p-a.p);
+  const cn=cat==='all'?t('allProducts'):catName(cat);
+  $('listTitle').textContent=q?`${t('resultsFor')} “${q}”`:cn;
+  $('grid').innerHTML=list.length?list.map(p=>{
+    const off=Math.round((1-p.p/p.m)*100), qty=cart[p.id]||0, nm=pname(p);
+    return `<div class="pc"><span class="tag">${off}% ${t('off')}</span>
+    <div class="pimg" style="background:${BG[p.c]}">${p.img?`<img src="${p.img}" alt="${nm}" onerror="this.replaceWith('${p.e}')">`:p.e}</div>
+    <span class="eta">${t('eta')}</span><div class="pn">${nm}</div><div class="pu">${punit(p.u)}</div>
+    <div class="pf"><div class="pr"><b>₹${rs(p.p)}</b><s>₹${rs(p.m)}</s></div>
+    ${qty?`<div class="step"><button onclick="chg(${p.id},-1)">−</button><span>${qty}</span><button onclick="chg(${p.id},1)">+</button></div>`:`<button class="add" onclick="chg(${p.id},1)">${t('add')}</button>`}</div></div>`}).join(''):`<p>${t('noProducts')}</p>`;
+}
+function renderSvc(){
+  $('svcGrid').innerHTML=SVC.map(s=>`<div class="sv" onclick="openSvc('${s.id}')"><div class="ic">${s.i}</div><h3>${t('svc_'+s.id+'_n')}</h3><p>${t('svc_'+s.id+'_d')}</p></div>`).join('');
+}
+
+/* ============ CART ============ */
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();updateCart();renderProducts();if($('drawer').classList.contains('on'))drawCart()}
+function totals(){let n=0,tt=0;for(const id in cart){const p=P.find(x=>x.id==id);n+=cart[id];tt+=cart[id]*p.p}return{n,t:tt}}
+function updateCart(){const{n,t:tt}=totals();$('cartCount').textContent=n;$('cartTotal').textContent=rs(tt)}
+function openCart(){drawCart();$('drawer').classList.add('on');$('ov').classList.add('on')}
+function closeCart(){$('drawer').classList.remove('on');$('ov').classList.remove('on')}
+function drawCart(){
+  const ids=Object.keys(cart);
+  if(!ids.length){$('cartBody').innerHTML=`<p style="text-align:center;margin-top:60px;font-size:50px">🛒<br><span style="font-size:15px">${t('cartEmpty')}</span></p>`;$('cartFoot').innerHTML='';return}
+  $('cartBody').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ci"><div class="t" style="background:${BG[p.c]};border-radius:8px">${p.e}</div><div class="n">${pname(p)}<div class="pu">${punit(p.u)} · ₹${rs(p.p)}</div></div><div class="step"><button onclick="chg(${p.id},-1)">−</button><span>${cart[id]}</span><button onclick="chg(${p.id},1)">+</button></div></div>`}).join('');
+  const{t:tt}=totals(),fee=tt>=1000?0:30;
+  $('cartFoot').innerHTML=`<div class="sumr"><span>${t('itemsTotal')}</span><span>₹${rs(tt)}</span></div>
+  <div class="sumr"><span>${t('deliveryFee')} <small>${t('freeOver')}</small></span><span>₹${fee}</span></div>
+  <div class="sumr"><b>${t('grandTotal')}</b><b>₹${rs(tt+fee)}</b></div>
+  <button class="btn g" style="width:100%;margin-top:10px" onclick="checkout()">${t('proceed')}</button>`;
+}
+function checkout(keep){
+  closeCart();
+  // when re-rendering after a language change, keep what the user already typed
+  let keepName=localStorage.getItem('av_name')||'',keepPh=localStorage.getItem('av_phone')||'',keepAd=localStorage.getItem('av_addr')||'',keepMode='Home Delivery',keepPay=0;
+  if(keep&&$('cn')){keepName=$('cn').value;keepPh=$('cp').value;keepAd=$('ca').value;keepMode=document.querySelector('input[name=mode]:checked').value;keepPay=$('cpay').selectedIndex}
+  curModal={checkout:true};
+  $('mcontent').innerHTML=`<h3>${t('checkoutT')}</h3>
+  <div class="opt"><label><input type="radio" name="mode" value="Home Delivery" ${keepMode==='Home Delivery'?'checked':''} onchange="feeUpd()"><span>${t('pillHome')}</span></label><label><input type="radio" name="mode" value="Take-away" ${keepMode==='Take-away'?'checked':''} onchange="feeUpd()"><span>${t('pillTake')}</span></label></div>
+  <label>${t('fullName')}</label><input id="cn" value="${keepName}">
+  <label>${t('lbPhone')}</label><input id="cp" type="tel" value="${keepPh}">
+  <div id="addrBox"><label>${t('addrL')}</label><textarea id="ca" rows="2">${keepAd}</textarea></div>
+  <label>${t('payL')}</label><select id="cpay"><option>${t('payCOD')}</option><option>${t('payUPI')}</option><option>${t('payCard')}</option></select>
+  <div class="res" id="sumBox"></div>
+  <button class="btn g" style="width:100%;margin-top:12px" onclick="placeOrder()">${t('placeOrder')}</button>`;
+  $('cpay').selectedIndex=keepPay;
+  $('modal').classList.add('on');feeUpd();
+}
+function feeUpd(){
+  const mode=document.querySelector('input[name=mode]:checked').value,{t:tt}=totals();
+  const fee=mode==='Take-away'?0:(tt>=1000?0:30);
+  $('addrBox').style.display=mode==='Take-away'?'none':'block';
+  $('sumBox').innerHTML=`${t('sumItems')} ₹${rs(tt)} + ${mode==='Take-away'?t('sumNoFee'):t('sumDel')+' ₹'+fee} = <b>₹${rs(tt+fee)}</b><br><small>${mode==='Take-away'?t('pickupNote'):t('deliveryNote')}</small>`;
+}
+function placeOrder(){
+  const mode=document.querySelector('input[name=mode]:checked').value;
+  const name=$('cn').value.trim(),ph=$('cp').value.trim(),ad=$('ca').value.trim();
+  if(!name||!/^\d{10}$/.test(ph.replace(/\D/g,'').slice(-10))||(mode!=='Take-away'&&!ad)){toast(t('fillErr'));return}
+  const{t:tt}=totals(),fee=mode==='Take-away'?0:(tt>=1000?0:30);
+  const id='AGM'+Math.floor(100000+Math.random()*900000);
+  const items=Object.keys(cart).map(k=>({n:P.find(x=>x.id==k).n,id:+k,q:cart[k]}));
+  const orders=JSON.parse(localStorage.getItem('av_orders')||'[]');
+  orders.unshift({id,mode,name,ph,ad,items,total:tt+fee,pay:$('cpay').value,time:Date.now()});
+  localStorage.setItem('av_orders',JSON.stringify(orders));
+  localStorage.setItem('av_name',name);localStorage.setItem('av_phone',ph);localStorage.setItem('av_addr',ad);
+  cart={};save();updateCart();renderProducts();
+  curModal=null;
+  $('mcontent').innerHTML=`<div style="text-align:center"><div style="font-size:64px">✅</div><h3>${t('orderPlaced')}</h3><p>${t('orderIdL')}: <b>${id}</b></p><p class="note">${t('saveId')}</p><br><button class="btn g" onclick="openSvc('track','${id}')">${t('navTrack')}</button></div>`;
+}
+
+/* ============ MODALS / SERVICES ============ */
+function closeModal(){$('modal').classList.remove('on');curModal=null}
+function setLoc(){const v=prompt(t('promptLoc'),localStorage.getItem('av_loc')||'');if(v){localStorage.setItem('av_loc',v);$('locTxt').textContent=v}}
+function openSvc(id,arg){
+  const f=SERVICES[id];curModal={id,arg};$('mcontent').innerHTML=f(arg);$('modal').classList.add('on');
+  if(id==='weather')loadWeather();if(id==='track'&&arg)doTrack(arg);
+}
+function submitForm(kind,btn){
+  const box=btn.closest('.mbox');
+  const vals=[...box.querySelectorAll('input,select,textarea')].filter(e=>e.id.startsWith('f_'));
+  if(vals.some(v=>v.required&&!v.value.trim())){toast(t('fillAll'));return}
+  const ref=kind.slice(0,3).toUpperCase()+Math.floor(1000+Math.random()*9000);
+  const list=JSON.parse(localStorage.getItem('av_requests')||'[]');
+  list.push({ref,kind,data:vals.map(v=>[v.id,v.value]),time:Date.now()});localStorage.setItem('av_requests',JSON.stringify(list));
+  curModal=null;
+  box.querySelector('#mcontent').innerHTML=`<div style="text-align:center"><div style="font-size:60px">✅</div><h3>${t('reqReceived')}</h3><p>${t('refL')}: <b>${ref}</b></p><p class="note">${t('callShortly')}</p></div>`;
+}
+const H=id=>`<h3>${SICON[id]} ${t('svc_'+id+'_n')}</h3>`;
+const opts=(keys,pre,useKeyAsValue)=>keys.map(k=>`<option value="${k}">${t(pre+k)}</option>`).join('');
+
+const SERVICES={
+disease:()=>`${H('disease')}
+ <p class="note">${t('dNote')}</p>
+ <label>${t('dUpload')}</label><input type="file" accept="image/*" onchange="prevImg(this)"><img id="leafPrev" style="max-width:100%;max-height:160px;margin-top:8px;border-radius:8px;display:none">
+ <label>${t('thCrop')}</label><select id="dCrop">${opts(['Tomato','Chilli','Paddy','Maize','Banana','Coconut','Other'],'crop_')}</select>
+ <label>${t('dSym')}</label><select id="dSym">${opts(['spots','powder','yellow','curl','wilt','holes','rot'],'sy_')}</select>
+ <button class="btn g" style="margin-top:12px;width:100%" onclick="diagnose()">${t('diagnose')}</button><div id="dRes"></div>`,
+weather:()=>`${H('weather')}
+ <div class="row"><input id="wCity" placeholder="${t('wPh')}" value="${localStorage.getItem('av_loc')||'Bengaluru'}"><button class="btn g" style="flex:0 0 100px" onclick="loadWeather()">${t('wSearch')}</button></div><div id="wOut" class="res">${t('wLoading')}</div>`,
+prices:()=>{const rows=[['tomato','quintal',2200,+8],['onion','quintal',1800,-5],['paddy','quintal',2300,+1],['maize','quintal',2150,+3],['chilli','quintal',14500,-2],['coconut','nuts',28000,+4],['banana','quintal',2600,+6],['milk','litre',38,0]];
+ return `${H('prices')}<p class="note">${t('pNote')}</p>
+ <table><tr><th>${t('thCrop')}</th><th>${t('thUnit')}</th><th>${t('thPrice')}</th><th>${t('thTrend')}</th></tr>${rows.map(r=>`<tr><td>${t('pc_'+r[0])}</td><td>${t('pu_'+r[1])}</td><td>${rs(r[2])}</td><td class="${r[3]>0?'up':r[3]<0?'dn':''}">${r[3]>0?'▲':r[3]<0?'▼':'–'} ${Math.abs(r[3])}%</td></tr>`).join('')}</table>`},
+rental:()=>{const R=[['tractor','🚜',800,'perHr'],['combine','🌾',2200,'perHr'],['rotavator','🌀',600,'perHr'],['sprayer','💦',350,'perDay'],['seeddrill','🌱',700,'perHr'],['trailer','🚛',1200,'perDay']];
+ return `${H('rental')}
+ <table><tr><th>${t('thMachine')}</th><th>${t('thRate')}</th></tr>${R.map(r=>`<tr><td>${r[1]} ${t('m_'+r[0])}</td><td>₹${rs(r[2])}${t(r[3])}</td></tr>`).join('')}</table>
+ <label>${t('lbMachine')}</label><select id="f_m">${R.map(r=>`<option value="${r[0]}">${t('m_'+r[0])}</option>`).join('')}</select>
+ <div class="row"><div><label>${t('lbDate')}</label><input id="f_d" type="date" required></div><div><label>${t('lbHrsDays')}</label><input id="f_h" type="number" min="1" value="4"></div></div>
+ <label>${t('lbName')}</label><input id="f_n" required><label>${t('lbPhone')}</label><input id="f_p" type="tel" required><label>${t('lbFieldLoc')}</label><input id="f_l" required>
+ <button class="btn g" style="width:100%;margin-top:12px" onclick="submitForm('rental',this)">${t('bookMach')}</button>`},
+vet:()=>`${H('vet')}
+ <div class="res" style="border-color:var(--red);background:#fff1f1">${t('vetWarn')}<br><br><a class="btn" style="background:var(--red);color:#fff;display:inline-block" href="tel:+910000000000">${t('callVet')}</a> <small>${t('replaceNum')}</small></div>
+ <label>${t('lbAnimal')}</label><select id="f_a">${opts(['cow','buffalo','goat','poultry','dog','other'],'an_')}</select>
+ <label>${t('lbEmergency')}</label><select id="f_e">${opts(['weak','bloat','calving','injury','poison','fever','other'],'em_')}</select>
+ <label>${t('lbYourName')}</label><input id="f_n" required><label>${t('lbPhone')}</label><input id="f_p" type="tel" required><label>${t('lbLocation')}</label><input id="f_l" required>
+ <button class="btn g" style="width:100%;margin-top:12px" onclick="submitForm('vet',this)">${t('reqVet')}</button>
+ <p class="note">${t('firstAid')}</p>`,
+call:()=>`${H('call')}
+ <label>${t('lbBookWith')}</label><select id="f_w">${opts(['vet','agro','soil','milk','drip'],'ex_')}</select>
+ <div class="row"><div><label>${t('lbDate')}</label><input id="f_d" type="date" required></div><div><label>${t('lbSlot')}</label><select id="f_t">${opts(['1','2','3','4'],'slot')}</select></div></div>
+ <label>${t('lbName')}</label><input id="f_n" required><label>${t('lbPhone')}</label><input id="f_p" type="tel" required><label>${t('lbQuestion')}</label><textarea id="f_q" rows="2"></textarea>
+ <button class="btn g" style="width:100%;margin-top:12px" onclick="submitForm('call',this)">${t('confirmBook')}</button>`,
+soiltest:()=>`${H('soiltest')}<p class="note">${t('sNote')}</p>
+ <label>${t('lbCropPlanned')}</label><input id="f_c"><div class="row"><div><label>${t('lbAcres')}</label><input id="f_ac" type="number" min="0.1" step="0.1" value="1"></div><div><label>${t('lbPickup')}</label><input id="f_d" type="date" required></div></div>
+ <label>${t('lbName')}</label><input id="f_n" required><label>${t('lbPhone')}</label><input id="f_p" type="tel" required><label>${t('lbFarmAddr')}</label><input id="f_l" required>
+ <button class="btn g" style="width:100%;margin-top:12px" onclick="submitForm('soil',this)">${t('bookPickup')}</button>`,
+learn:()=>{const c=[['🌱','organic',2,0],['💧','drip',3,99],['🐄','dairy',2,0],['🌽','silage',1.5,0],['🧫','soilrep',1,0],['🍃','ipm',2,49]];
+ return `${H('learn')}${c.map(x=>`<div class="ci"><div class="t">${x[0]}</div><div class="n">${t('lc_'+x[1])}<div class="pu">${x[2]} ${t('hrs')} · ${x[3]?'₹'+x[3]:t('free')}</div></div><button class="add" onclick="toast(t('enrolled'))">${t('enrol')}</button></div>`).join('')}`},
+track:()=>`${H('track')}<div class="row"><input id="tId" placeholder="${t('trPh')}"><button class="btn g" style="flex:0 0 100px" onclick="doTrack($('tId').value)">${t('trackBtn')}</button></div><div id="tOut"></div>`,
+help:()=>`${H('help')}<div class="res">📞 <a href="tel:+910000000000"><b>+91 00000 00000</b></a><br>💬 WhatsApp: <a href="https://wa.me/910000000000" target="_blank"><b>${t('chatUs')}</b></a><br>🕕 ${t('hHours')}<br>🗣️ English · తెలుగు · ಕನ್ನಡ · தமிழ் · हिन्दी</div>
+ <label>${t('lbMessageUs')}</label><textarea id="f_m" rows="3" required></textarea><label>${t('lbPhone')}</label><input id="f_p" type="tel" required>
+ <button class="btn g" style="width:100%;margin-top:12px" onclick="submitForm('help',this)">${t('send')}</button>`
+};
+
+/* ---- Disease detection (rule-based) ---- */
+function prevImg(i){const f=i.files[0];if(!f)return;const im=$('leafPrev');im.src=URL.createObjectURL(f);im.style.display='block'}
+function diagnose(){
+  const crop=$('dCrop').value,s=$('dSym').value;
+  const prod={spots:17,powder:15,yellow:3,curl:16,wilt:17,holes:15,rot:17}[s];
+  $('dRes').innerHTML=`<div class="res"><b>${t('dLikely')}: ${t('dg_'+s+'_n')}</b> (${t('crop_'+crop)})<br>${t('dg_'+s+'_a')}<br><br><button class="add" onclick="chg(${prod},1);toast(t('addedRec'))">${t('addRec')}</button> <button class="add" onclick="openSvc('call')">${t('talkAgro')}</button><p class="note">${t('dGuid')}</p></div>`;
+}
+
+/* ---- Weather (Open-Meteo, free, no key) ---- */
+async function loadWeather(){
+  const out=$('wOut');if(!out)return;const city=$('wCity').value.trim();out.textContent=t('wLoading');
+  try{
+    const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language='+lang+'&name='+encodeURIComponent(city))).json();
+    if(!g.results)throw 0;const {latitude:la,longitude:lo,name,admin1}=g.results[0];
+    const w=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=auto`)).json();
+    const ic=c=>c===0?'☀️':c<4?'⛅':c<50?'🌫️':c<70?'🌧️':c<80?'❄️':'⛈️';
+    out.innerHTML=`<b>${name}${admin1?', '+admin1:''}</b><br>${t('wNow')}: <b>${w.current.temperature_2m}°C</b> · ${t('wHum')} ${w.current.relative_humidity_2m}% · ${t('wWind')} ${w.current.wind_speed_10m} km/h
+    <table style="margin-top:8px"><tr><th>${t('lbDate')}</th><th></th><th>${t('wMaxMin')}</th><th>${t('wRain')}</th></tr>${w.daily.time.map((d,i)=>`<tr><td>${d.slice(5)}</td><td>${ic(w.daily.weathercode[i])}</td><td>${w.daily.temperature_2m_max[i]}° / ${w.daily.temperature_2m_min[i]}°</td><td>${w.daily.precipitation_probability_max[i]}%</td></tr>`).join('')}</table>
+    <p class="note">${Math.max(...w.daily.precipitation_probability_max.slice(0,3))>60?t('wRainWarn'):t('wGood')}</p>`;
+  }catch(e){out.textContent=t('wFail')}
+}
+
+/* ---- Order tracking ---- */
+function doTrack(id){
+  if(!$('tOut'))return;
+  const o=JSON.parse(localStorage.getItem('av_orders')||'[]').find(x=>x.id===(id||'').trim().toUpperCase());
+  if(!o){$('tOut').innerHTML=`<div class="res">${t('noOrder')}</div>`;return}
+  const mins=(Date.now()-o.time)/60000, take=o.mode==='Take-away';
+  const steps=take?['st_confirmed','st_packing','st_ready','st_collected']:['st_confirmed','st_packing','st_out','st_delivered'];
+  const done=mins<1?1:mins<3?2:mins<8?3:4;
+  const itemName=i=>{const p=P.find(x=>x.id===i.id);return p?pname(p):i.n};
+  $('tOut').innerHTML=`<div class="res"><b>${o.id}</b> · ${modeLabel(o.mode)} · ₹${rs(o.total)}<br>${o.items.map(i=>itemName(i)+' × '+i.q).join(', ')}</div>
+  <div class="track">${steps.map((s,i)=>`<div class="ts ${i<done?'d':''}"><i>${i<done?'✓':i+1}</i>${t(s)}</div>`).join('')}</div>
+  <p class="note">${t('trDemo')}</p>`;
+}
+
+/* ============ INIT ============ */
+applyStatic();
+renderCats();renderSvc();renderProducts();updateCart();
+</script>
+</body>
+</html>
